@@ -8,9 +8,9 @@
         @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap');
 
         :root {
-            --primary: #ffb7c5; /* Sakura pink */
-            --secondary: #e6e6fa; /* Lavender */
-            --accent: #ff69b4; /* Hot pink */
+            --primary: #ffb7c5;
+            --secondary: #e6e6fa;
+            --accent: #ff69b4;
             --text: #4a4a4a;
             --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #e6e6fa 100%);
         }
@@ -33,11 +33,11 @@
             max-width: 1200px;
             height: 85vh;
             position: relative;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(15px);
-            border-radius: 30px;
-            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25);
-            border: 3px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(255, 105, 180, 0.2);
+            border: 4px solid rgba(255, 255, 255, 1);
             overflow: hidden;
         }
 
@@ -49,7 +49,7 @@
             height: 100%;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
             transform: scale(0.9) translateY(30px);
             display: flex;
             flex-direction: column;
@@ -69,36 +69,36 @@
 
         h1 {
             font-family: 'Pacifico', cursive;
-            font-size: 3.5rem;
+            font-size: 4rem;
             color: var(--accent);
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(255, 182, 193, 0.4);
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 0px #fff, 6px 6px 0px rgba(255, 182, 193, 0.4);
         }
 
         h2 {
             font-family: 'Nunito', sans-serif;
             font-weight: 900;
-            font-size: 2.4rem;
+            font-size: 2.5rem;
             color: #d63384;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         p, li {
-            font-size: 1.4rem;
-            line-height: 1.6;
-            max-width: 850px;
-            margin: 12px auto;
+            font-size: 1.5rem;
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 15px auto;
         }
 
         b, strong {
             color: #c71585;
             font-weight: 900;
             background: linear-gradient(120deg, #ffe4e1 0%, #ffb6c1 100%);
-            padding: 2px 8px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(255, 105, 180, 0.2);
+            padding: 3px 10px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(255, 105, 180, 0.2);
         }
 
         ul {
@@ -111,45 +111,59 @@
         li::before {
             content: "🎀 ";
             color: var(--accent);
-            font-size: 1.2rem;
+            font-size: 1.3rem;
         }
 
         .img-wrapper {
             margin: 25px 0;
-            border-radius: 25px;
+            border-radius: 30px;
             overflow: hidden;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-            border: 6px solid white;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            max-height: 420px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 8px solid white;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            max-height: 450px;
             background: #fff;
+            position: relative;
         }
 
         .img-wrapper:hover {
-            transform: scale(1.04) rotate(1.5deg);
-            box-shadow: 0 20px 45px rgba(255, 105, 180, 0.3);
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 30px 60px rgba(255, 105, 180, 0.3);
         }
 
         img {
             max-width: 100%;
-            max-height: 400px;
+            max-height: 430px;
             object-fit: cover;
             display: block;
         }
 
+        /* Fallback if image fails */
+        .img-fallback {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #ffb7c5, #e6e6fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
         .nav-btn {
             position: absolute;
-            bottom: 35px;
+            bottom: 40px;
             background: white;
-            border: 2px solid var(--primary);
-            padding: 15px 35px;
-            border-radius: 50px;
+            border: 3px solid var(--primary);
+            padding: 18px 40px;
+            border-radius: 60px;
             font-family: 'Nunito', sans-serif;
             font-weight: 900;
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             color: var(--accent);
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
             transition: all 0.3s ease;
             z-index: 100;
         }
@@ -158,32 +172,33 @@
             background: var(--accent);
             color: white;
             border-color: var(--accent);
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4);
         }
 
-        #prevBtn { left: 50px; }
-        #nextBtn { right: 50px; }
+        #prevBtn { left: 60px; }
+        #nextBtn { right: 60px; }
 
         .page-indicator {
             position: absolute;
-            bottom: 50px;
+            bottom: 55px;
             left: 50%;
             transform: translateX(-50%);
             font-weight: 900;
             color: var(--accent);
-            background: rgba(255,255,255,0.9);
-            padding: 8px 20px;
-            border-radius: 25px;
-            border: 2px solid var(--primary);
+            background: rgba(255,255,255,0.95);
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: 3px solid var(--primary);
             z-index: 100;
+            font-size: 1.2rem;
         }
 
         .content-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 50px;
+            gap: 60px;
             width: 100%;
             height: 100%;
         }
@@ -191,27 +206,27 @@
         .text-block { flex: 1; text-align: left; }
         .image-block { flex: 1; display: flex; justify-content: center; }
 
-        @media (max-width: 1000px) {
-            .content-row { flex-direction: column; gap: 20px; }
+        @media (max-width: 1100px) {
+            .content-row { flex-direction: column; gap: 30px; }
             .text-block { text-align: center; }
-            h1 { font-size: 2.8rem; }
-            h2 { font-size: 2rem; }
-            p, li { font-size: 1.1rem; }
-            .nav-btn { padding: 12px 25px; font-size: 1rem; }
-            #prevBtn { left: 20px; }
-            #nextBtn { right: 20px; }
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            p, li { font-size: 1.2rem; }
+            .nav-btn { padding: 15px 30px; font-size: 1.1rem; }
+            #prevBtn { left: 30px; }
+            #nextBtn { right: 30px; }
         }
 
         .slide.active .animate-in {
-            animation: fadeInUp 0.9s ease forwards;
+            animation: fadeInUp 1s ease forwards;
             opacity: 0;
         }
-        .slide.active .delay-1 { animation-delay: 0.2s; }
-        .slide.active .delay-2 { animation-delay: 0.5s; }
-        .slide.active .delay-3 { animation-delay: 0.8s; }
+        .slide.active .delay-1 { animation-delay: 0.3s; }
+        .slide.active .delay-2 { animation-delay: 0.6s; }
+        .slide.active .delay-3 { animation-delay: 0.9s; }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
+            from { opacity: 0; transform: translateY(50px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
@@ -224,11 +239,14 @@
     <div class="slide active">
         <h1 class="animate-in">Крещение Руси 🇷🇺✨</h1>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://i.pinimg.com/736x/87/5c/4a/875c4a8b8b8b8b8b8b8b8b8b8b8b8b8b.jpg" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vasnetsov_Baptism.jpg/800px-Vasnetsov_Baptism.jpg'" alt="Крещение Руси">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vasnetsov_Baptism.jpg/800px-Vasnetsov_Baptism.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🎨 Крещение Руси</div>'" 
+                 alt="Крещение Руси Васнецов">
         </div>
-        <p class="animate-in delay-2" style="font-size: 1.6rem;">
-            <b>988 год</b> — начало новой эры!<br>
-            История о том, как Русь обрела душу 💖
+        <p class="animate-in delay-2" style="font-size: 1.7rem;">
+            <b>988 год</b> — поворотный момент!<br>
+            Как языческая Русь стала христианской державой 💖
         </p>
     </div>
 
@@ -238,13 +256,16 @@
         <div class="content-row">
             <div class="image-block animate-in delay-1">
                 <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Vladimir_Svyatoslavich.jpg" alt="Владимир Святославич">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Vladimir_Svyatoslavich.jpg" 
+                         referrerpolicy="no-referrer"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>👑 Князь</div>'"
+                         alt="Владимир Святославич">
                 </div>
             </div>
             <div class="text-block animate-in delay-2">
                 <p>Младший сын <b>Святослава Игоревича</b>.</p>
                 <p>До крещения был известен как <b>"Владимир Красное Солнышко"</b>.</p>
-                <p>Правил с <b>980 по 1015 год</b> и стал одним из самых мудрых правителей.</p>
+                <p>Правил с <b>980 по 1015 год</b>.</p>
             </div>
         </div>
     </div>
@@ -253,31 +274,37 @@
     <div class="slide">
         <h2 class="animate-in">Языческая Русь 🌲🔥</h2>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ivanov_pagan_rus.jpg/800px-Ivanov_pagan_rus.jpg" alt="Язычники">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ivanov_pagan_rus.jpg/800px-Ivanov_pagan_rus.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🔥 Язычество</div>'"
+                 alt="Язычники">
         </div>
         <ul class="animate-in delay-2">
-            <li>Поклонение силам природы: <b>Перуну</b> (громовержец), <b>Велесу</b>, <b>Мокоши</b>.</li>
+            <li>Поклонение силам природы: <b>Перуну</b>, <b>Велесу</b>, <b>Мокоши</b>.</li>
             <li>Жертвоприношения и идолы в Киеве.</li>
-            <li>Разрозненность племен и отсутствие единой веры.</li>
+            <li>Разрозненность племен.</li>
         </ul>
     </div>
 
     <!-- Slide 4: Choice of Faith -->
     <div class="slide">
         <h2 class="animate-in">Выбор Веры ⚖️✨</h2>
-        <p class="animate-in delay-1">В <b>986 году</b> к Владимиру пришли послы от разных религий:</p>
+        <p class="animate-in delay-1">В <b>986 году</b> к Владимиру пришли послы:</p>
         <div class="content-row animate-in delay-2">
             <div class="text-block">
                 <ul>
-                    <li><b>Волжские булгары</b> (Ислам): запрет на вино ("Руси есть веселие пити").</li>
-                    <li><b>Немцы</b> (Католицизм): посты показались слишком строгими.</li>
-                    <li><b>Хазары</b> (Иудаизм): потеря Иерусалима смутила князя.</li>
-                    <li><b>Грек</b> (Православие): красота богослужения поразила послов.</li>
+                    <li><b>Волжские булгары</b> (Ислам): запрет на вино.</li>
+                    <li><b>Немцы</b> (Католицизм): строгие посты.</li>
+                    <li><b>Хазары</b> (Иудаизм): потеря Иерусалима.</li>
+                    <li><b>Грек</b> (Православие): красота богослужения.</li>
                 </ul>
             </div>
             <div class="image-block">
                 <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Vasnetsov_baptism_vladimir.jpg/640px-Vasnetsov_baptism_vladimir.jpg" alt="Выбор веры">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Vasnetsov_baptism_vladimir.jpg/640px-Vasnetsov_baptism_vladimir.jpg" 
+                         referrerpolicy="no-referrer"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>⚖️ Выбор</div>'"
+                         alt="Выбор веры">
                 </div>
             </div>
         </div>
@@ -289,14 +316,16 @@
         <div class="content-row">
             <div class="image-block animate-in delay-1">
                 <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hagia_Sophia_Mars_2013.jpg/800px-Hagia_Sophia_Mars_2013.jpg" alt="София Константинопольская">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hagia_Sophia_Mars_2013.jpg/800px-Hagia_Sophia_Mars_2013.jpg" 
+                         referrerpolicy="no-referrer"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🏛️ София</div>'"
+                         alt="София Константинопольская">
                 </div>
             </div>
             <div class="text-block animate-in delay-2">
-                <p>Послы Владимира посетили <b>Константинополь</b>.</p>
-                <p>Увидев службу в храме <b>Святой Софии</b>, они сказали:</p>
-                <p style="font-style: italic; color: var(--accent); font-weight: bold; font-size: 1.5rem;">"Не ведали, на небе мы были или на земле..."</p>
-                <p>Это решило выбор в пользу <b>Византийского обряда</b>.</p>
+                <p>Послы посетили <b>Константинополь</b>.</p>
+                <p>Увидев службу в <b>Святой Софии</b>, они сказали:</p>
+                <p style="font-style: italic; color: var(--accent); font-weight: bold; font-size: 1.6rem;">"Не ведали, на небе мы были или на земле..."</p>
             </div>
         </div>
     </div>
@@ -305,13 +334,16 @@
     <div class="slide">
         <h2 class="animate-in">Взятие Корсуни ⚔️🏰</h2>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Korsun_chersonesos.jpg/800px-Korsun_chersonesos.jpg" alt="Херсонес Таврический">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Korsun_chersonesos.jpg/800px-Korsun_chersonesos.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🏰 Корсунь</div>'"
+                 alt="Херсонес Таврический">
         </div>
         <p class="animate-in delay-2">
-            В <b>988 году</b> Владимир осадил византийский город <b>Корсунь (Херсонес)</b> в Крыму.
+            В <b>988 году</b> Владимир осадил город <b>Корсунь (Херсонес)</b>.
         </p>
         <p class="animate-in delay-3">
-            Он потребовал в жены сестру императора <b>Анну</b> в обмен на крещение.
+            Он потребовал в жены сестру императора <b>Анну</b>.
         </p>
     </div>
 
@@ -320,13 +352,16 @@
         <h2 class="animate-in">Крещение Князя 💧✝️</h2>
         <div class="content-row">
             <div class="text-block animate-in delay-1">
-                <p>Владимир принял крещение в городе <b>Корсунь</b>.</p>
-                <p>Его крестным именем стало <b>Василий</b> (в честь императора Василия II).</p>
-                <p>Легенда гласит, что после погружения в воду князь прозрел духовно.</p>
+                <p>Владимир принял крещение в <b>Корсуни</b>.</p>
+                <p>Его имя стало <b>Василий</b>.</p>
+                <p>Легенда гласит о духовном прозрении.</p>
             </div>
             <div class="image-block animate-in delay-2">
                 <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Baptism_of_Vladimir.jpg/640px-Baptism_of_Vladimir.jpg" alt="Крещение Владимира">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Baptism_of_Vladimir.jpg/640px-Baptism_of_Vladimir.jpg" 
+                         referrerpolicy="no-referrer"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>💧 Крещение</div>'"
+                         alt="Крещение Владимира">
                 </div>
             </div>
         </div>
@@ -336,13 +371,16 @@
     <div class="slide">
         <h2 class="animate-in">Царственная Невеста 👰💍</h2>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Anna_Porphyrogenita.jpg/480px-Anna_Porphyrogenita.jpg" alt="Анна Византийская">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Anna_Porphyrogenita.jpg/480px-Anna_Porphyrogenita.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>👰 Анна</div>'"
+                 alt="Анна Византийская">
         </div>
         <p class="animate-in delay-2">
             Принцесса <b>Анна Порфирородная</b> стала женой Владимира.
         </p>
         <p class="animate-in delay-3">
-            Это был беспрецедентный шаг: византийские принцессы <b>никогда</b> не выдавались замуж за "варваров".
+            Беспрецедентный шаг для Византии!
         </p>
     </div>
 
@@ -352,13 +390,16 @@
         <div class="content-row">
             <div class="image-block animate-in delay-1">
                 <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Perun_falls.jpg/640px-Perun_falls.jpg" alt="Низвержение Перуна">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Perun_falls.jpg/640px-Perun_falls.jpg" 
+                         referrerpolicy="no-referrer"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🔨 Перун</div>'"
+                         alt="Низвержение Перуна">
                 </div>
             </div>
             <div class="text-block animate-in delay-2">
-                <p>Вернувшись в Киев, Владимир приказал сбросить идолов в Днепр.</p>
-                <p>Главного бога <b>Перуна</b> привязали к конскому хвосту и били палками.</p>
-                <p>Народ плакал, но новая вера утверждалась.</p>
+                <p>Владимир приказал сбросить идолов в Днепр.</p>
+                <p>Главного бога <b>Перуна</b> били палками.</p>
+                <p>Народ плакал, но вера менялась.</p>
             </div>
         </div>
     </div>
@@ -367,13 +408,16 @@
     <div class="slide">
         <h2 class="animate-in">Крещение Киева 🌊🙏</h2>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Kreshchenie_kievlyan.jpg/800px-Kreshchenie_kievlyan.jpg" alt="Крещение киевлян Лебедев">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Kreshchenie_kievlyan.jpg/800px-Kreshchenie_kievlyan.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🌊 Киев</div>'"
+                 alt="Крещение киевлян Лебедев">
         </div>
         <p class="animate-in delay-2">
-            <b>28 июля 988 года</b> — массовое крещение жителей Киева в водах <b>Днепра</b>.
+            <b>28 июля 988 года</b> — массовое крещение в <b>Днепре</b>.
         </p>
         <p class="animate-in delay-3">
-            Князь воскликнул: <b>"Кто не придет завтра на реку — тот мне враг!"</b>
+            <b>"Кто не придет завтра на реку — тот мне враг!"</b>
         </p>
     </div>
 
@@ -384,14 +428,17 @@
             <div class="text-block animate-in delay-1">
                 <p>Процесс шел не мгновенно:</p>
                 <ul>
-                    <li><b>Новгород</b>: крещен "огнем и мечом" в <b>990 году</b>.</li>
-                    <li><b>Ростов, Муром</b>: сопротивление длилось десятилетиями.</li>
-                    <li>Язычество сохранялось в глухих лесах еще долго (двоеверие).</li>
+                    <li><b>Новгород</b>: крещен в <b>990 году</b>.</li>
+                    <li><b>Ростов, Муром</b>: сопротивление долго.</li>
+                    <li>Сохранялось двоеверие.</li>
                 </ul>
             </div>
             <div class="image-block animate-in delay-2">
                 <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_Kievan_Rus_in_10th_century.png/640px-Map_of_Kievan_Rus_in_10th_century.png" alt="Карта Руси">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_Kievan_Rus_in_10th_century.png/640px-Map_of_Kievan_Rus_in_10th_century.png" 
+                         referrerpolicy="no-referrer"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🗺️ Карта</div>'"
+                         alt="Карта Руси">
                 </div>
             </div>
         </div>
@@ -401,13 +448,16 @@
     <div class="slide">
         <h2 class="animate-in">Десятинная Церковь 🏛️💰</h2>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Tithes_Church_reconstruction.jpg/640px-Tithes_Church_reconstruction.jpg" alt="Десятинная церковь">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Tithes_Church_reconstruction.jpg/640px-Tithes_Church_reconstruction.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🏛️ Храм</div>'"
+                 alt="Десятинная церковь">
         </div>
         <p class="animate-in delay-2">
-            Первый каменный храм Руси, построенный в <b>989–996 годах</b>.
+            Первый каменный храм (<b>989–996 гг.</b>).
         </p>
         <p class="animate-in delay-3">
-            Владимир выделил на его содержание <b>десятину</b> (10%) от всех доходов.
+            Владимир выделил <b>десятину</b> (10%) доходов.
         </p>
     </div>
 
@@ -417,15 +467,18 @@
         <div class="content-row">
             <div class="image-block animate-in delay-1">
                 <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ostromir_Gospels_1.jpg/640px-Ostromir_Gospels_1.jpg" alt="Остромирово Евангелие">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ostromir_Gospels_1.jpg/640px-Ostromir_Gospels_1.jpg" 
+                         referrerpolicy="no-referrer"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>📜 Книги</div>'"
+                         alt="Остромирово Евангелие">
                 </div>
             </div>
             <div class="text-block animate-in delay-2">
                 <ul>
-                    <li>Появление <b>кириллической письменности</b> и книг.</li>
-                    <li>Развитие <b>каменного зодчества</b> и мозаики.</li>
-                    <li>Новые нравственные нормы: милосердие, защита слабых.</li>
-                    <li>Вхождение Руси в семью <b>европейских народов</b>.</li>
+                    <li><b>Кириллическая письменность</b>.</li>
+                    <li>Развитие <b>каменного зодчества</b>.</li>
+                    <li>Новые нравственные нормы.</li>
+                    <li>Вхождение в семью <b>европейских народов</b>.</li>
                 </ul>
             </div>
         </div>
@@ -435,26 +488,32 @@
     <div class="slide">
         <h2 class="animate-in">Историческое Значение 🌟🕊️</h2>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Monument_to_St._Vladimir_in_Kyiv.jpg/640px-Monument_to_St._Vladimir_in_Kyiv.jpg" alt="Памятник Владимиру">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Monument_to_St._Vladimir_in_Kyiv.jpg/640px-Monument_to_St._Vladimir_in_Kyiv.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>🌟 Памятник</div>'"
+                 alt="Памятник Владимиру">
         </div>
         <p class="animate-in delay-2">
-            Крещение Руси объединило разрозненные племена в <b>единую древнерусскую народность</b>.
+            Объединение племен в <b>единую народность</b>.
         </p>
         <p class="animate-in delay-3">
-            Оно укрепило международный авторитет государства и заложило фундамент культуры.
+            Укрепление авторитета государства.
         </p>
     </div>
 
     <!-- Slide 15: Conclusion -->
     <div class="slide">
-        <h1 class="animate-in">Спасибо за внимание! 💖🎀</h1>
+        <h1 class="animate-in">Спасибо! 💖🎀</h1>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Saint_Vladimir_icon.jpg/480px-Saint_Vladimir_icon.jpg" alt="Икона Владимира">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Saint_Vladimir_icon.jpg/480px-Saint_Vladimir_icon.jpg" 
+                 referrerpolicy="no-referrer"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'img-fallback\'>💖 Святой</div>'"
+                 alt="Икона Владимира">
         </div>
-        <p class="animate-in delay-2" style="font-size: 1.4rem;">
-            <b>Владимир Святой</b> навсегда остался в памяти потомков как <b>Креститель Руси</b>.
+        <p class="animate-in delay-2" style="font-size: 1.5rem;">
+            <b>Владимир Святой</b> — <b>Креститель Руси</b>.
         </p>
-        <p class="animate-in delay-3" style="color: var(--accent); font-weight: bold; margin-top: 20px;">
+        <p class="animate-in delay-3" style="color: var(--accent); font-weight: bold; margin-top: 25px;">
             Вопросы? ✨
         </p>
     </div>
@@ -498,4 +557,4 @@
 </script>
 
 </body>
-    </html>
+</html>
