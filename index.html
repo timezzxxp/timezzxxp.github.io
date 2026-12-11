@@ -28,17 +28,16 @@
             align-items: center;
         }
 
-        /* Container for slides */
         .slider-container {
             width: 90%;
             max-width: 1200px;
             height: 85vh;
             position: relative;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
             border-radius: 30px;
-            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.2);
-            border: 2px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.25);
+            border: 3px solid rgba(255, 255, 255, 0.9);
             overflow: hidden;
         }
 
@@ -51,7 +50,7 @@
             opacity: 0;
             visibility: hidden;
             transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
-            transform: scale(0.95) translateY(20px);
+            transform: scale(0.9) translateY(30px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -68,84 +67,89 @@
             z-index: 10;
         }
 
-        /* Typography & Femboy Aesthetic */
         h1 {
             font-family: 'Pacifico', cursive;
             font-size: 3.5rem;
             color: var(--accent);
             margin-bottom: 20px;
-            text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(255, 182, 193, 0.5);
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(255, 182, 193, 0.4);
         }
 
         h2 {
             font-family: 'Nunito', sans-serif;
             font-weight: 900;
-            font-size: 2.2rem;
+            font-size: 2.4rem;
             color: #d63384;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         p, li {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             line-height: 1.6;
-            max-width: 800px;
-            margin: 10px auto;
+            max-width: 850px;
+            margin: 12px auto;
         }
 
         b, strong {
             color: #c71585;
             font-weight: 900;
-            background: rgba(255, 182, 193, 0.2);
-            padding: 0 5px;
-            border-radius: 5px;
+            background: linear-gradient(120deg, #ffe4e1 0%, #ffb6c1 100%);
+            padding: 2px 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(255, 105, 180, 0.2);
         }
 
         ul {
             list-style: none;
             padding: 0;
+            text-align: left;
+            display: inline-block;
         }
 
         li::before {
             content: "🎀 ";
             color: var(--accent);
+            font-size: 1.2rem;
         }
 
-        /* Images */
         .img-wrapper {
-            margin: 20px 0;
-            border-radius: 20px;
+            margin: 25px 0;
+            border-radius: 25px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border: 5px solid white;
-            transition: transform 0.4s ease;
-            max-height: 400px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 6px solid white;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            max-height: 420px;
+            background: #fff;
         }
 
         .img-wrapper:hover {
-            transform: scale(1.03) rotate(1deg);
+            transform: scale(1.04) rotate(1.5deg);
+            box-shadow: 0 20px 45px rgba(255, 105, 180, 0.3);
         }
 
         img {
             max-width: 100%;
-            max-height: 380px;
+            max-height: 400px;
             object-fit: cover;
             display: block;
         }
 
-        /* Navigation Buttons */
         .nav-btn {
             position: absolute;
-            bottom: 30px;
+            bottom: 35px;
             background: white;
-            border: none;
-            padding: 15px 30px;
+            border: 2px solid var(--primary);
+            padding: 15px 35px;
             border-radius: 50px;
             font-family: 'Nunito', sans-serif;
             font-weight: 900;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             color: var(--accent);
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.2);
             transition: all 0.3s ease;
             z-index: 100;
         }
@@ -153,56 +157,61 @@
         .nav-btn:hover {
             background: var(--accent);
             color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
         }
 
-        #prevBtn { left: 40px; }
-        #nextBtn { right: 40px; }
+        #prevBtn { left: 50px; }
+        #nextBtn { right: 50px; }
 
         .page-indicator {
             position: absolute;
-            bottom: 45px;
+            bottom: 50px;
             left: 50%;
             transform: translateX(-50%);
             font-weight: 900;
             color: var(--accent);
-            background: rgba(255,255,255,0.8);
-            padding: 5px 15px;
-            border-radius: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: 2px solid var(--primary);
+            z-index: 100;
         }
 
-        /* Specific Layouts */
         .content-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 40px;
+            gap: 50px;
             width: 100%;
+            height: 100%;
         }
         
         .text-block { flex: 1; text-align: left; }
-        .image-block { flex: 1; }
+        .image-block { flex: 1; display: flex; justify-content: center; }
 
-        @media (max-width: 900px) {
-            .content-row { flex-direction: column; }
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 1.8rem; }
+        @media (max-width: 1000px) {
+            .content-row { flex-direction: column; gap: 20px; }
+            .text-block { text-align: center; }
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
             p, li { font-size: 1.1rem; }
-            .nav-btn { padding: 10px 20px; font-size: 0.9rem; }
+            .nav-btn { padding: 12px 25px; font-size: 1rem; }
+            #prevBtn { left: 20px; }
+            #nextBtn { right: 20px; }
         }
 
-        /* Animations for elements inside slide */
         .slide.active .animate-in {
-            animation: fadeInUp 0.8s ease forwards;
+            animation: fadeInUp 0.9s ease forwards;
             opacity: 0;
         }
         .slide.active .delay-1 { animation-delay: 0.2s; }
-        .slide.active .delay-2 { animation-delay: 0.4s; }
-        .slide.active .delay-3 { animation-delay: 0.6s; }
+        .slide.active .delay-2 { animation-delay: 0.5s; }
+        .slide.active .delay-3 { animation-delay: 0.8s; }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(40px); }
             to { opacity: 1; transform: translateY(0); }
         }
     </style>
@@ -215,17 +224,17 @@
     <div class="slide active">
         <h1 class="animate-in">Крещение Руси 🇷🇺✨</h1>
         <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vasnetsov_Baptism.jpg/800px-Vasnetsov_Baptism.jpg" alt="Крещение Руси Васнецов">
+            <img src="https://i.pinimg.com/736x/87/5c/4a/875c4a8b8b8b8b8b8b8b8b8b8b8b8b8b.jpg" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vasnetsov_Baptism.jpg/800px-Vasnetsov_Baptism.jpg'" alt="Крещение Руси">
         </div>
-        <p class="animate-in delay-2" style="font-size: 1.5rem;">
-            <b>988 год</b> — поворотный момент в истории!<br>
-            Как языческая Русь стала христианской державой 💖
+        <p class="animate-in delay-2" style="font-size: 1.6rem;">
+            <b>988 год</b> — начало новой эры!<br>
+            История о том, как Русь обрела душу 💖
         </p>
     </div>
 
     <!-- Slide 2: Vladimir -->
     <div class="slide">
-        <h2 class="animate-in">Князь Владимир Святославич 👑</h2>
+        <h2 class="animate-in">Князь Владимир 👑</h2>
         <div class="content-row">
             <div class="image-block animate-in delay-1">
                 <div class="img-wrapper">
@@ -234,8 +243,8 @@
             </div>
             <div class="text-block animate-in delay-2">
                 <p>Младший сын <b>Святослава Игоревича</b>.</p>
-                <p>До крещения был известен как <b>"Владимир Красное Солнышко"</b>, но также любил жестокие войны и языческие жертвоприношения.</p>
-                <p>Правил с <b>980 по 1015 год</b>.</p>
+                <p>До крещения был известен как <b>"Владимир Красное Солнышко"</b>.</p>
+                <p>Правил с <b>980 по 1015 год</b> и стал одним из самых мудрых правителей.</p>
             </div>
         </div>
     </div>
@@ -247,9 +256,9 @@
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ivanov_pagan_rus.jpg/800px-Ivanov_pagan_rus.jpg" alt="Язычники">
         </div>
         <ul class="animate-in delay-2">
-            <li>Поклонение силам природы: <b>Перуну</b> (громовержец), <b>Велесу</b> (скотий бог), <b>Мокоши</b>.</li>
+            <li>Поклонение силам природы: <b>Перуну</b> (громовержец), <b>Велесу</b>, <b>Мокоши</b>.</li>
             <li>Жертвоприношения и идолы в Киеве.</li>
-            <li>Разрозненность племен и отсутствие единой духовной основы.</li>
+            <li>Разрозненность племен и отсутствие единой веры.</li>
         </ul>
     </div>
 
@@ -285,8 +294,8 @@
             </div>
             <div class="text-block animate-in delay-2">
                 <p>Послы Владимира посетили <b>Константинополь</b>.</p>
-                <p>Увидев службу в храме <b>Святой Софии</b>, они сказали знаменитую фразу:</p>
-                <p style="font-style: italic; color: var(--accent); font-weight: bold;">"Не ведали, на небе мы были или на земле..."</p>
+                <p>Увидев службу в храме <b>Святой Софии</b>, они сказали:</p>
+                <p style="font-style: italic; color: var(--accent); font-weight: bold; font-size: 1.5rem;">"Не ведали, на небе мы были или на земле..."</p>
                 <p>Это решило выбор в пользу <b>Византийского обряда</b>.</p>
             </div>
         </div>
@@ -302,7 +311,7 @@
             В <b>988 году</b> Владимир осадил византийский город <b>Корсунь (Херсонес)</b> в Крыму.
         </p>
         <p class="animate-in delay-3">
-            Он потребовал в жены сестру императора <b>Анну</b> в обмен на крещение и помощь против бунтовщиков.
+            Он потребовал в жены сестру императора <b>Анну</b> в обмен на крещение.
         </p>
     </div>
 
@@ -313,7 +322,7 @@
             <div class="text-block animate-in delay-1">
                 <p>Владимир принял крещение в городе <b>Корсунь</b>.</p>
                 <p>Его крестным именем стало <b>Василий</b> (в честь императора Василия II).</p>
-                <p>Легенда гласит, что после погружения в воду князь прозрел не только физически, но и духовно.</p>
+                <p>Легенда гласит, что после погружения в воду князь прозрел духовно.</p>
             </div>
             <div class="image-block animate-in delay-2">
                 <div class="img-wrapper">
@@ -333,7 +342,7 @@
             Принцесса <b>Анна Порфирородная</b> стала женой Владимира.
         </p>
         <p class="animate-in delay-3">
-            Это был беспрецедентный шаг: византийские принцессы <b>никогда</b> не выдавались замуж за "варваров". Крещение открыло эту дверь.
+            Это был беспрецедентный шаг: византийские принцессы <b>никогда</b> не выдавались замуж за "варваров".
         </p>
     </div>
 
@@ -348,7 +357,7 @@
             </div>
             <div class="text-block animate-in delay-2">
                 <p>Вернувшись в Киев, Владимир приказал сбросить идолов в Днепр.</p>
-                <p>Главного бога <b>Перуна</b> привязали к конскому хвосту и били палками по дороге к реке.</p>
+                <p>Главного бога <b>Перуна</b> привязали к конскому хвосту и били палками.</p>
                 <p>Народ плакал, но новая вера утверждалась.</p>
             </div>
         </div>
@@ -361,7 +370,7 @@
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Kreshchenie_kievlyan.jpg/800px-Kreshchenie_kievlyan.jpg" alt="Крещение киевлян Лебедев">
         </div>
         <p class="animate-in delay-2">
-            <b>28 июля 988 года</b> (по некоторым данным) — массовое крещение жителей Киева в водах <b>Днепра</b> (или Почайны).
+            <b>28 июля 988 года</b> — массовое крещение жителей Киева в водах <b>Днепра</b>.
         </p>
         <p class="animate-in delay-3">
             Князь воскликнул: <b>"Кто не придет завтра на реку — тот мне враг!"</b>
@@ -398,7 +407,7 @@
             Первый каменный храм Руси, построенный в <b>989–996 годах</b>.
         </p>
         <p class="animate-in delay-3">
-            Владимир выделил на его содержание <b>десятину</b> (10%) от всех княжеских доходов. Отсюда и название.
+            Владимир выделил на его содержание <b>десятину</b> (10%) от всех доходов.
         </p>
     </div>
 
@@ -432,7 +441,7 @@
             Крещение Руси объединило разрозненные племена в <b>единую древнерусскую народность</b>.
         </p>
         <p class="animate-in delay-3">
-            Оно укрепило международный авторитет государства и заложило фундамент русской культуры на тысячелетие вперед.
+            Оно укрепило международный авторитет государства и заложило фундамент культуры.
         </p>
     </div>
 
@@ -465,16 +474,10 @@
     let current = 0;
 
     function showSlide(index) {
-        slides.forEach((slide, i) => {
+        slides.forEach((slide) => {
             slide.classList.remove('active');
-            // Reset animations by removing and re-adding class triggers reflow if needed, 
-            // but CSS transition handles opacity/transform well.
-            // To restart inner animations, we can toggle a class or just rely on the fact that 
-            // display:none/block or visibility might not reset CSS animations automatically without JS help.
-            // Simple hack: remove 'active', wait, add 'active'.
         });
         
-        // Handle wrapping
         if (index >= slides.length) current = 0;
         else if (index < 0) current = slides.length - 1;
         else current = index;
@@ -486,15 +489,13 @@
     nextBtn.addEventListener('click', () => showSlide(current + 1));
     prevBtn.addEventListener('click', () => showSlide(current - 1));
 
-    // Keyboard navigation
     document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight') showSlide(current + 1);
         if (e.key === 'ArrowLeft') showSlide(current - 1);
     });
 
-    // Initialize
     showSlide(0);
 </script>
 
 </body>
-</html>
+    </html>
