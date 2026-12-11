@@ -3,498 +3,497 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Верования восточных славян</title>
+    <title>Крещение Руси 🎀✨</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Georgia', 'Times New Roman', serif;
-            background: #1a1209;
-            color: #f5e6c8;
-            overflow: hidden;
-            height: 100vh;
-            width: 100vw;
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap');
+
+        :root {
+            --primary: #ffb7c5; /* Sakura pink */
+            --secondary: #e6e6fa; /* Lavender */
+            --accent: #ff69b4; /* Hot pink */
+            --text: #4a4a4a;
+            --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #e6e6fa 100%);
         }
 
-        .presentation {
-            width: 100vw;
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text);
+            overflow: hidden;
             height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Container for slides */
+        .slider-container {
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
             position: relative;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(255, 105, 180, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            overflow: hidden;
         }
 
         .slide {
             position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: scale(0.95) translateY(20px);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 40px 60px;
-            opacity: 0;
-            transition: opacity 0.6s ease-in-out;
-            pointer-events: none;
-            background-size: cover;
-            background-position: center;
+            padding: 40px;
+            box-sizing: border-box;
+            text-align: center;
         }
 
         .slide.active {
             opacity: 1;
-            pointer-events: all;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 10;
         }
 
-        .slide::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(10, 6, 2, 0.75);
-            z-index: 0;
-        }
-
-        .slide > * { position: relative; z-index: 1; }
-
-        /* Slide backgrounds */
-        .slide-1 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/34153fe88-9483-4c00-8099-d3cbb3145a078591.png'); }
-        .slide-2 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/04153fe88-9483-4c00-8099-d3cbb3145a079200.png'); }
-        .slide-3 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/04153fe88-9483-4c00-8099-d3cbb3145a075756.png'); }
-        .slide-4 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/54153fe88-9483-4c00-8099-d3cbb3145a074988.png'); }
-        .slide-5 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/44153fe88-9483-4c00-8099-d3cbb3145a074397.png'); }
-        .slide-6 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/14153fe88-9483-4c00-8099-d3cbb3145a072542.png'); }
-        .slide-7 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/04153fe88-9483-4c00-8099-d3cbb3145a071708.png'); }
-        .slide-8 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/14153fe88-9483-4c00-8099-d3cbb3145a072783.png'); }
-        .slide-9 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/64153fe88-9483-4c00-8099-d3cbb3145a076305.png'); }
-        .slide-10 { background-image: url('https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/24153fe88-9483-4c00-8099-d3cbb3145a078214.png'); }
-
+        /* Typography & Femboy Aesthetic */
         h1 {
-            font-size: 3em;
-            text-align: center;
-            color: #ffd700;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            font-family: 'Pacifico', cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
             margin-bottom: 20px;
-            letter-spacing: 2px;
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px rgba(255, 182, 193, 0.5);
         }
 
         h2 {
-            font-size: 2.2em;
-            color: #ffd700;
-            text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
-            margin-bottom: 25px;
-            text-align: center;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: #d63384;
+            margin-bottom: 15px;
         }
 
-        .subtitle {
-            font-size: 1.3em;
-            color: #d4b896;
-            text-align: center;
-            margin-bottom: 30px;
-            font-style: italic;
+        p, li {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 10px auto;
         }
 
-        .content-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 40px;
-            max-width: 1100px;
-            width: 100%;
+        b, strong {
+            color: #c71585;
+            font-weight: 900;
+            background: rgba(255, 182, 193, 0.2);
+            padding: 0 5px;
+            border-radius: 5px;
         }
 
-        .text-block {
-            flex: 1;
-            font-size: 1.15em;
-            line-height: 1.8;
-            color: #e8d5b7;
-        }
-
-        .text-block ul {
+        ul {
             list-style: none;
             padding: 0;
         }
 
-        .text-block ul li {
-            padding: 8px 0 8px 28px;
-            position: relative;
+        li::before {
+            content: "🎀 ";
+            color: var(--accent);
         }
 
-        .text-block ul li::before {
-            content: '✦';
-            position: absolute;
-            left: 0;
-            color: #ffd700;
-            font-size: 0.8em;
-        }
-
-        .image-block {
-            flex: 0 0 380px;
-            height: 320px;
-            border-radius: 12px;
+        /* Images */
+        .img-wrapper {
+            margin: 20px 0;
+            border-radius: 20px;
             overflow: hidden;
-            border: 3px solid #8b6914;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 5px solid white;
+            transition: transform 0.4s ease;
+            max-height: 400px;
         }
 
-        .image-block img {
-            width: 100%;
-            height: 100%;
+        .img-wrapper:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 380px;
             object-fit: cover;
+            display: block;
         }
 
-        .slide-number {
-            position: absolute;
-            bottom: 20px;
-            right: 30px;
-            font-size: 0.9em;
-            color: #8b6914;
-            z-index: 2;
-        }
-
-        .nav-buttons {
-            position: fixed;
-            bottom: 25px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 15px;
-            z-index: 100;
-        }
-
+        /* Navigation Buttons */
         .nav-btn {
-            background: rgba(139, 105, 20, 0.8);
-            color: #ffd700;
-            border: 2px solid #ffd700;
-            padding: 10px 24px;
-            font-size: 1em;
-            font-family: Georgia, serif;
+            position: absolute;
+            bottom: 30px;
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--accent);
             cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+            transition: all 0.3s ease;
+            z-index: 100;
         }
 
         .nav-btn:hover {
-            background: #ffd700;
-            color: #1a1209;
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.5);
         }
 
-        .slide-counter {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            font-size: 1em;
-            color: #8b6914;
-            z-index: 100;
+        #prevBtn { left: 40px; }
+        #nextBtn { right: 40px; }
+
+        .page-indicator {
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 900;
+            color: var(--accent);
+            background: rgba(255,255,255,0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
         }
 
-        .ornament {
-            text-align: center;
-            color: #8b6914;
-            font-size: 1.5em;
-            margin: 10px 0;
-            letter-spacing: 8px;
-        }
-
-        .god-card {
-            background: rgba(30, 20, 8, 0.85);
-            border: 2px solid #8b6914;
-            border-radius: 10px;
-            padding: 18px;
-            margin: 10px 0;
-        }
-
-        .god-card h3 {
-            color: #ffd700;
-            font-size: 1.3em;
-            margin-bottom: 8px;
-        }
-
-        .god-card p {
-            color: #d4b896;
-            font-size: 1em;
-            line-height: 1.6;
-        }
-
-        .spirit-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
+        /* Specific Layouts */
+        .content-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
             width: 100%;
         }
-
-        .spirit-item {
-            background: rgba(30, 20, 8, 0.8);
-            border-left: 4px solid #8b6914;
-            padding: 15px 18px;
-            border-radius: 0 8px 8px 0;
-        }
-
-        .spirit-item h3 {
-            color: #ffd700;
-            font-size: 1.15em;
-            margin-bottom: 6px;
-        }
-
-        .spirit-item p {
-            color: #d4b896;
-            font-size: 0.95em;
-            line-height: 1.5;
-        }
+        
+        .text-block { flex: 1; text-align: left; }
+        .image-block { flex: 1; }
 
         @media (max-width: 900px) {
-            .content-wrapper { flex-direction: column; }
-            .image-block { flex: 0 0 auto; width: 100%; max-width: 350px; height: 250px; }
-            h1 { font-size: 2em; }
-            h2 { font-size: 1.6em; }
-            .slide { padding: 30px 25px; }
-            .spirit-grid { grid-template-columns: 1fr; }
+            .content-row { flex-direction: column; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            p, li { font-size: 1.1rem; }
+            .nav-btn { padding: 10px 20px; font-size: 0.9rem; }
+        }
+
+        /* Animations for elements inside slide */
+        .slide.active .animate-in {
+            animation: fadeInUp 0.8s ease forwards;
+            opacity: 0;
+        }
+        .slide.active .delay-1 { animation-delay: 0.2s; }
+        .slide.active .delay-2 { animation-delay: 0.4s; }
+        .slide.active .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-<div class="presentation">
-
-    <!-- СЛАЙД 1: Титульный -->
-    <div class="slide slide-1 active">
-        <h1>Верования восточных славян</h1>
-        <p class="subtitle">Мифология, боги и духи древних славян<br>до принятия христианства</p>
-        <div class="ornament">☽ ✦ ☀ ✦ ☾</div>
-        <p style="color:#8b6914; font-size:1em; margin-top:20px;">Образовательная презентация · 10 слайдов</p>
-        <span class="slide-number">1 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 2: Введение -->
-    <div class="slide slide-2">
-        <h2>Славянское язычество</h2>
-        <div class="content-wrapper">
-            <div class="text-block">
-                <ul>
-                    <li>Древние славяне исповедовали <strong>политеизм</strong> — поклонялись множеству богов и духов природы</li>
-                    <li>До X века (принятия христианства) верования передавались устно через поколения</li>
-                    <li>Первоначалом мироздания считался <strong>Род Всевышний</strong> — творец всего сущего</li>
-                    <li>Славяне обожествляли природные стихии: огонь, воду, землю, ветер</li>
-                    <li>Культ предков играл центральную роль в повседневной жизни</li>
-                </ul>
-            </div>
-            <div class="image-block">
-                <img src="https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/04153fe88-9483-4c00-8099-d3cbb3145a079200.png" alt="Славянское язычество">
-            </div>
+<div class="slider-container">
+    
+    <!-- Slide 1: Title -->
+    <div class="slide active">
+        <h1 class="animate-in">Крещение Руси 🇷🇺✨</h1>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vasnetsov_Baptism.jpg/800px-Vasnetsov_Baptism.jpg" alt="Крещение Руси Васнецов">
         </div>
-        <span class="slide-number">2 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 3: Высшие боги -->
-    <div class="slide slide-3">
-        <h2>Высшие боги пантеона</h2>
-        <div class="content-wrapper">
-            <div class="text-block">
-                <div class="god-card">
-                    <h3>⚡ Перун</h3>
-                    <p>Верховный бог грозы, молний и грома. Покровитель воинов и князей. Главный противник Велеса в мифах о борьбе света и тьмы.</p>
-                </div>
-                <div class="god-card">
-                    <h3>🐂 Велес (Волос)</h3>
-                    <p>«Скотий бог» — покровитель скота, богатства, торговли и подземного мира. Хранитель границ между мирами живых и мёртвых.</p>
-                </div>
-                <div class="god-card">
-                    <h3>☀️ Даждьбог</h3>
-                    <p>Бог солнца, света и плодородия. Считался прародителем русского народа. Даритель тепла и урожая.</p>
-                </div>
-            </div>
-            <div class="image-block">
-                <img src="https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/04153fe88-9483-4c00-8099-d3cbb3145a075756.png" alt="Перун - бог грозы">
-            </div>
-        </div>
-        <span class="slide-number">3 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 4: Другие боги -->
-    <div class="slide slide-4">
-        <h2>Боги солнца, земли и огня</h2>
-        <div class="content-wrapper">
-            <div class="image-block">
-                <img src="https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/54153fe88-9483-4c00-8099-d3cbb3145a074988.png" alt="Славянские обряды">
-            </div>
-            <div class="text-block">
-                <div class="god-card">
-                    <h3>🔥 Сварог</h3>
-                    <p>Бог небесного огня и кузнечного ремесла. Отец Даждьбога. Считался создателем Солнца и небесного свода.</p>
-                </div>
-                <div class="god-card">
-                    <h3>🌾 Макошь</h3>
-                    <p>Богиня земли, плодородия, женского рукоделия и судьбы. Единственное женское божество в пантеоне Владимира I.</p>
-                </div>
-                <div class="god-card">
-                    <h3>🌱 Ярило</h3>
-                    <p>Бог весеннего солнца, страсти и плодородия. Его праздник отмечали в начале лета — время пробуждения природы.</p>
-                </div>
-            </div>
-        </div>
-        <span class="slide-number">4 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 5: Духи природы -->
-    <div class="slide slide-5">
-        <h2>Духи природы</h2>
-        <div class="content-wrapper" style="flex-direction:column; align-items:center;">
-            <div class="spirit-grid">
-                <div class="spirit-item">
-                    <h3>🌲 Леший</h3>
-                    <p>Хозяин леса. Может как помочь заблудившемуся путнику, так и завести его в чащу. Меняет рост от травинки до верхушки дерева.</p>
-                </div>
-                <div class="spirit-item">
-                    <h3>💧 Водяной</h3>
-                    <p>Дух-хозяин рек и озёр. Обитает на дне, может топить неосторожных купальщиков. Выглядит как старик с зелёной бородой.</p>
-                </div>
-                <div class="spirit-item">
-                    <h3>🏠 Домовой</h3>
-                    <p>Дух-хранитель дома и семьи. Живёт за печью. Если домовой доволен — помогает хозяйству, если нет — вредит.</p>
-                </div>
-                <div class="spirit-item">
-                    <h3>🌊 Русалка</h3>
-                    <p>Дух воды, связанный с культом плодородия. Не имеет рыбьего хвоста — это девушка в белой рубахе с распущенными волосами.</p>
-                </div>
-            </div>
-        </div>
-        <span class="slide-number">5 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 6: Русалки и водяные -->
-    <div class="slide slide-6">
-        <h2>Водные духи: русалки и русалии</h2>
-        <div class="content-wrapper">
-            <div class="text-block">
-                <ul>
-                    <li><strong>Русалки</strong> — не морские девы с хвостами, а духи умерших девушек, связанные с водой и растительностью</li>
-                    <li>Появлялись весной и летом, водили хороводы на полях и у водоёмов</li>
-                    <li>Праздник <strong>Русалии</strong> (Троицкая неделя) — время, когда русалки выходили из воды</li>
-                    <li>Славяне приносили русалкам подарки: ленты, полотенца, еду — чтобы задобрить их</li>
-                    <li>Водяной — хозяин каждого водоёма, мог как дать рыбу, так и утопить человека</li>
-                </ul>
-            </div>
-            <div class="image-block">
-                <img src="https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/14153fe88-9483-4c00-8099-d3cbb3145a072542.png" alt="Русалки славянской мифологии">
-            </div>
-        </div>
-        <span class="slide-number">6 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 7: Капища и идолы -->
-    <div class="slide slide-7">
-        <h2>Капища и священные места</h2>
-        <div class="content-wrapper">
-            <div class="image-block">
-                <img src="https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/04153fe88-9483-4c00-8099-d3cbb3145a071708.png" alt="Славянское капище">
-            </div>
-            <div class="text-block">
-                <ul>
-                    <li><strong>Капище</strong> — открытое святилище под открытым небом, огороженное частоколом или валом</li>
-                    <li>В центре стояли деревянные <strong>идолы (кумиры)</strong> богов, вырезанные из дуба или сосны</li>
-                    <li>Перед идолами горел <strong>неугасимый огонь</strong>, поддерживаемый жрецами-волхвами</li>
-                    <li>Приносились бескровные жертвы: хлеб, мёд, зерно, плоды; иногда — животные</li>
-                    <li>Священными считались также отдельные деревья, камни и источники</li>
-                </ul>
-            </div>
-        </div>
-        <span class="slide-number">7 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 8: Праздники и обряды -->
-    <div class="slide slide-8">
-        <h2>Праздники и обряды</h2>
-        <div class="content-wrapper">
-            <div class="text-block">
-                <div class="god-card">
-                    <h3>❄️ Коляда (зимнее солнцестояние)</h3>
-                    <p>Праздник возрождения солнца. Молодёжь ходила по дворам с песнями-колядками, желая хозяевам урожая и здоровья.</p>
-                </div>
-                <div class="god-card">
-                    <h3>🔥 Купала (летнее солнцестояние)</h3>
-                    <p>Праздник огня и воды. Прыжки через костёр, поиск цветка папоротника, купание в росе — обряды очищения.</p>
-                </div>
-                <div class="god-card">
-                    <h3>🌸 Масленица / Комоедица</h3>
-                    <p>Проводы зимы и встреча весны. Блины — символ солнца. Сжигание чучела Зимы (Марены).</p>
-                </div>
-            </div>
-            <div class="image-block">
-                <img src="https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/14153fe88-9483-4c00-8099-d3cbb3145a072783.png" alt="Славянский праздник у костра">
-            </div>
-        </div>
-        <span class="slide-number">8 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 9: Наследие -->
-    <div class="slide slide-9">
-        <h2>Наследие славянских верований</h2>
-        <div class="content-wrapper">
-            <div class="image-block">
-                <img src="https://image.qwenlm.ai/public_source/08efc72a-b9ac-428d-8977-8b92a9344d7b/64153fe88-9483-4c00-8099-d3cbb3145a076305.png" alt="Славянская культура и мифология">
-            </div>
-            <div class="text-block">
-                <ul>
-                    <li>После крещения Руси (988 г.) языческие верования не исчезли — возникло <strong>двоеверие</strong></li>
-                    <li>Перун «превратился» в Илью Пророка, Велес — в святого Власия, покровителя скота</li>
-                    <li>Многие праздники сохранились в народной культуре: Масленица, Иван Купала, Колядки</li>
-                    <li>Верования в домового, лешего, русалок сохранялись в деревнях вплоть до XX века</li>
-                    <li>Славянская мифология вдохновляет литературу, музыку и искусство по сей день</li>
-                </ul>
-            </div>
-        </div>
-        <span class="slide-number">9 / 10</span>
-    </div>
-
-    <!-- СЛАЙД 10: Заключение -->
-    <div class="slide slide-10">
-        <h1>Спасибо за внимание!</h1>
-        <div class="ornament">☽ ✦ ☀ ✦ ☾</div>
-        <p class="subtitle" style="margin-top:30px; font-size:1.2em;">
-            Верования восточных славян — это богатое наследие,<br>
-            отражающее глубокую связь человека с природой
+        <p class="animate-in delay-2" style="font-size: 1.5rem;">
+            <b>988 год</b> — поворотный момент в истории!<br>
+            Как языческая Русь стала христианской державой 💖
         </p>
-        <div style="margin-top:40px; text-align:center;">
-            <p style="color:#8b6914; font-size:1em;">Источники:</p>
-            <p style="color:#a08050; font-size:0.9em; margin-top:8px;">
-                Wikipedia · History-Thema · SlavTradition · Snob.ru<br>
-                Мифы народов мира · Пропп В.Я. «Русские аграрные праздники»
-            </p>
-        </div>
-        <span class="slide-number">10 / 10</span>
     </div>
 
-</div>
+    <!-- Slide 2: Vladimir -->
+    <div class="slide">
+        <h2 class="animate-in">Князь Владимир Святославич 👑</h2>
+        <div class="content-row">
+            <div class="image-block animate-in delay-1">
+                <div class="img-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Vladimir_Svyatoslavich.jpg" alt="Владимир Святославич">
+                </div>
+            </div>
+            <div class="text-block animate-in delay-2">
+                <p>Младший сын <b>Святослава Игоревича</b>.</p>
+                <p>До крещения был известен как <b>"Владимир Красное Солнышко"</b>, но также любил жестокие войны и языческие жертвоприношения.</p>
+                <p>Правил с <b>980 по 1015 год</b>.</p>
+            </div>
+        </div>
+    </div>
 
-<!-- Навигация -->
-<div class="nav-buttons">
-    <button class="nav-btn" onclick="prevSlide()">← Назад</button>
-    <button class="nav-btn" onclick="nextSlide()">Вперёд →</button>
+    <!-- Slide 3: Pagan Rus -->
+    <div class="slide">
+        <h2 class="animate-in">Языческая Русь 🌲🔥</h2>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ivanov_pagan_rus.jpg/800px-Ivanov_pagan_rus.jpg" alt="Язычники">
+        </div>
+        <ul class="animate-in delay-2">
+            <li>Поклонение силам природы: <b>Перуну</b> (громовержец), <b>Велесу</b> (скотий бог), <b>Мокоши</b>.</li>
+            <li>Жертвоприношения и идолы в Киеве.</li>
+            <li>Разрозненность племен и отсутствие единой духовной основы.</li>
+        </ul>
+    </div>
+
+    <!-- Slide 4: Choice of Faith -->
+    <div class="slide">
+        <h2 class="animate-in">Выбор Веры ⚖️✨</h2>
+        <p class="animate-in delay-1">В <b>986 году</b> к Владимиру пришли послы от разных религий:</p>
+        <div class="content-row animate-in delay-2">
+            <div class="text-block">
+                <ul>
+                    <li><b>Волжские булгары</b> (Ислам): запрет на вино ("Руси есть веселие пити").</li>
+                    <li><b>Немцы</b> (Католицизм): посты показались слишком строгими.</li>
+                    <li><b>Хазары</b> (Иудаизм): потеря Иерусалима смутила князя.</li>
+                    <li><b>Грек</b> (Православие): красота богослужения поразила послов.</li>
+                </ul>
+            </div>
+            <div class="image-block">
+                <div class="img-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Vasnetsov_baptism_vladimir.jpg/640px-Vasnetsov_baptism_vladimir.jpg" alt="Выбор веры">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Test in Constantinople -->
+    <div class="slide">
+        <h2 class="animate-in">Софийский Собор 🏛️💫</h2>
+        <div class="content-row">
+            <div class="image-block animate-in delay-1">
+                <div class="img-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hagia_Sophia_Mars_2013.jpg/800px-Hagia_Sophia_Mars_2013.jpg" alt="София Константинопольская">
+                </div>
+            </div>
+            <div class="text-block animate-in delay-2">
+                <p>Послы Владимира посетили <b>Константинополь</b>.</p>
+                <p>Увидев службу в храме <b>Святой Софии</b>, они сказали знаменитую фразу:</p>
+                <p style="font-style: italic; color: var(--accent); font-weight: bold;">"Не ведали, на небе мы были или на земле..."</p>
+                <p>Это решило выбор в пользу <b>Византийского обряда</b>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Capture of Korsun -->
+    <div class="slide">
+        <h2 class="animate-in">Взятие Корсуни ⚔️🏰</h2>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Korsun_chersonesos.jpg/800px-Korsun_chersonesos.jpg" alt="Херсонес Таврический">
+        </div>
+        <p class="animate-in delay-2">
+            В <b>988 году</b> Владимир осадил византийский город <b>Корсунь (Херсонес)</b> в Крыму.
+        </p>
+        <p class="animate-in delay-3">
+            Он потребовал в жены сестру императора <b>Анну</b> в обмен на крещение и помощь против бунтовщиков.
+        </p>
+    </div>
+
+    <!-- Slide 7: Baptism of Vladimir -->
+    <div class="slide">
+        <h2 class="animate-in">Крещение Князя 💧✝️</h2>
+        <div class="content-row">
+            <div class="text-block animate-in delay-1">
+                <p>Владимир принял крещение в городе <b>Корсунь</b>.</p>
+                <p>Его крестным именем стало <b>Василий</b> (в честь императора Василия II).</p>
+                <p>Легенда гласит, что после погружения в воду князь прозрел не только физически, но и духовно.</p>
+            </div>
+            <div class="image-block animate-in delay-2">
+                <div class="img-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Baptism_of_Vladimir.jpg/640px-Baptism_of_Vladimir.jpg" alt="Крещение Владимира">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Marriage to Anna -->
+    <div class="slide">
+        <h2 class="animate-in">Царственная Невеста 👰💍</h2>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Anna_Porphyrogenita.jpg/480px-Anna_Porphyrogenita.jpg" alt="Анна Византийская">
+        </div>
+        <p class="animate-in delay-2">
+            Принцесса <b>Анна Порфирородная</b> стала женой Владимира.
+        </p>
+        <p class="animate-in delay-3">
+            Это был беспрецедентный шаг: византийские принцессы <b>никогда</b> не выдавались замуж за "варваров". Крещение открыло эту дверь.
+        </p>
+    </div>
+
+    <!-- Slide 9: Destruction of Idols -->
+    <div class="slide">
+        <h2 class="animate-in">Гибель Идолов 🔨😢</h2>
+        <div class="content-row">
+            <div class="image-block animate-in delay-1">
+                <div class="img-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Perun_falls.jpg/640px-Perun_falls.jpg" alt="Низвержение Перуна">
+                </div>
+            </div>
+            <div class="text-block animate-in delay-2">
+                <p>Вернувшись в Киев, Владимир приказал сбросить идолов в Днепр.</p>
+                <p>Главного бога <b>Перуна</b> привязали к конскому хвосту и били палками по дороге к реке.</p>
+                <p>Народ плакал, но новая вера утверждалась.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Baptism of Kiev -->
+    <div class="slide">
+        <h2 class="animate-in">Крещение Киева 🌊🙏</h2>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Kreshchenie_kievlyan.jpg/800px-Kreshchenie_kievlyan.jpg" alt="Крещение киевлян Лебедев">
+        </div>
+        <p class="animate-in delay-2">
+            <b>28 июля 988 года</b> (по некоторым данным) — массовое крещение жителей Киева в водах <b>Днепра</b> (или Почайны).
+        </p>
+        <p class="animate-in delay-3">
+            Князь воскликнул: <b>"Кто не придет завтра на реку — тот мне враг!"</b>
+        </p>
+    </div>
+
+    <!-- Slide 11: Spread of Christianity -->
+    <div class="slide">
+        <h2 class="animate-in">Распространение Веры 🗺️⛪</h2>
+        <div class="content-row">
+            <div class="text-block animate-in delay-1">
+                <p>Процесс шел не мгновенно:</p>
+                <ul>
+                    <li><b>Новгород</b>: крещен "огнем и мечом" в <b>990 году</b>.</li>
+                    <li><b>Ростов, Муром</b>: сопротивление длилось десятилетиями.</li>
+                    <li>Язычество сохранялось в глухих лесах еще долго (двоеверие).</li>
+                </ul>
+            </div>
+            <div class="image-block animate-in delay-2">
+                <div class="img-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_Kievan_Rus_in_10th_century.png/640px-Map_of_Kievan_Rus_in_10th_century.png" alt="Карта Руси">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Church Construction -->
+    <div class="slide">
+        <h2 class="animate-in">Десятинная Церковь 🏛️💰</h2>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Tithes_Church_reconstruction.jpg/640px-Tithes_Church_reconstruction.jpg" alt="Десятинная церковь">
+        </div>
+        <p class="animate-in delay-2">
+            Первый каменный храм Руси, построенный в <b>989–996 годах</b>.
+        </p>
+        <p class="animate-in delay-3">
+            Владимир выделил на его содержание <b>десятину</b> (10%) от всех княжеских доходов. Отсюда и название.
+        </p>
+    </div>
+
+    <!-- Slide 13: Cultural Impact -->
+    <div class="slide">
+        <h2 class="animate-in">Культурный Взрыв 📜🎨</h2>
+        <div class="content-row">
+            <div class="image-block animate-in delay-1">
+                <div class="img-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ostromir_Gospels_1.jpg/640px-Ostromir_Gospels_1.jpg" alt="Остромирово Евангелие">
+                </div>
+            </div>
+            <div class="text-block animate-in delay-2">
+                <ul>
+                    <li>Появление <b>кириллической письменности</b> и книг.</li>
+                    <li>Развитие <b>каменного зодчества</b> и мозаики.</li>
+                    <li>Новые нравственные нормы: милосердие, защита слабых.</li>
+                    <li>Вхождение Руси в семью <b>европейских народов</b>.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Significance -->
+    <div class="slide">
+        <h2 class="animate-in">Историческое Значение 🌟🕊️</h2>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Monument_to_St._Vladimir_in_Kyiv.jpg/640px-Monument_to_St._Vladimir_in_Kyiv.jpg" alt="Памятник Владимиру">
+        </div>
+        <p class="animate-in delay-2">
+            Крещение Руси объединило разрозненные племена в <b>единую древнерусскую народность</b>.
+        </p>
+        <p class="animate-in delay-3">
+            Оно укрепило международный авторитет государства и заложило фундамент русской культуры на тысячелетие вперед.
+        </p>
+    </div>
+
+    <!-- Slide 15: Conclusion -->
+    <div class="slide">
+        <h1 class="animate-in">Спасибо за внимание! 💖🎀</h1>
+        <div class="img-wrapper animate-in delay-1">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Saint_Vladimir_icon.jpg/480px-Saint_Vladimir_icon.jpg" alt="Икона Владимира">
+        </div>
+        <p class="animate-in delay-2" style="font-size: 1.4rem;">
+            <b>Владимир Святой</b> навсегда остался в памяти потомков как <b>Креститель Руси</b>.
+        </p>
+        <p class="animate-in delay-3" style="color: var(--accent); font-weight: bold; margin-top: 20px;">
+            Вопросы? ✨
+        </p>
+    </div>
+
+    <!-- Controls -->
+    <button id="prevBtn" class="nav-btn">⬅ Назад</button>
+    <div class="page-indicator"><span id="currentSlide">1</span> / 15</div>
+    <button id="nextBtn" class="nav-btn">Далее ➡</button>
+
 </div>
 
 <script>
-    let currentSlide = 0;
     const slides = document.querySelectorAll('.slide');
-    const totalSlides = slides.length;
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicator = document.getElementById('currentSlide');
+    let current = 0;
 
-    function showSlide(n) {
-        slides.forEach(s => s.classList.remove('active'));
-        currentSlide = ((n % totalSlides) + totalSlides) % totalSlides;
-        slides[currentSlide].classList.add('active');
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            // Reset animations by removing and re-adding class triggers reflow if needed, 
+            // but CSS transition handles opacity/transform well.
+            // To restart inner animations, we can toggle a class or just rely on the fact that 
+            // display:none/block or visibility might not reset CSS animations automatically without JS help.
+            // Simple hack: remove 'active', wait, add 'active'.
+        });
+        
+        // Handle wrapping
+        if (index >= slides.length) current = 0;
+        else if (index < 0) current = slides.length - 1;
+        else current = index;
+
+        slides[current].classList.add('active');
+        indicator.textContent = current + 1;
     }
 
-    function nextSlide() { showSlide(currentSlide + 1); }
-    function prevSlide() { showSlide(currentSlide - 1); }
+    nextBtn.addEventListener('click', () => showSlide(current + 1));
+    prevBtn.addEventListener('click', () => showSlide(current - 1));
 
+    // Keyboard navigation
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
-        if (e.key === 'ArrowLeft') prevSlide();
+        if (e.key === 'ArrowRight') showSlide(current + 1);
+        if (e.key === 'ArrowLeft') showSlide(current - 1);
     });
 
-    // Touch support for mobile
-    let touchStartX = 0;
-    document.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
-    document.addEventListener('touchend', e => {
-        const diff = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 50) {
-            diff > 0 ? nextSlide() : prevSlide();
-        }
-    });
+    // Initialize
+    showSlide(0);
 </script>
 
 </body>
