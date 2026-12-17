@@ -3,504 +3,296 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Крещение Руси 🎀✨</title>
+    <title>Презентация: Масленица</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Pacifico&display=swap');
-
-        :root {
-            --primary: #ffb7c5;
-            --secondary: #e6e6fa;
-            --accent: #ff69b4;
-            --text: #4a4a4a;
-            --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #e6e6fa 100%);
-        }
-
+        /* Основные стили страницы */
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Nunito', sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text);
-            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fdf6e3; /* Теплый кремовый фон */
+            color: #333;
+            overflow: hidden; /* Убираем прокрутку для эффекта слайдов */
+        }
+
+        /* Контейнер презентации */
+        .presentation-container {
+            width: 100vw;
             height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .slider-container {
-            width: 90%;
-            max-width: 1200px;
-            height: 85vh;
             position: relative;
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(20px);
-            border-radius: 40px;
-            box-shadow: 0 25px 60px rgba(255, 105, 180, 0.2);
-            border: 4px solid rgba(255, 255, 255, 1);
-            overflow: hidden;
         }
 
+        /* Стили слайда */
         .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
+            display: none; /* Скрываем все слайды по умолчанию */
             width: 100%;
             height: 100%;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
-            transform: scale(0.9) translateY(30px);
-            display: flex;
             flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            text-align: center;
             padding: 40px;
             box-sizing: border-box;
-            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
         }
 
         .slide.active {
-            opacity: 1;
-            visibility: visible;
-            transform: scale(1) translateY(0);
-            z-index: 10;
+            display: flex; /* Показываем активный слайд */
         }
 
+        /* Анимация появления */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Типографика */
         h1 {
-            font-family: 'Pacifico', cursive;
             font-size: 4rem;
-            color: var(--accent);
-            margin-bottom: 25px;
-            text-shadow: 3px 3px 0px #fff, 6px 6px 0px rgba(255, 182, 193, 0.4);
+            color: #d35400; /* Оранжевый цвет огня/блинов */
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
         }
 
         h2 {
-            font-family: 'Nunito', sans-serif;
-            font-weight: 900;
             font-size: 2.5rem;
-            color: #d63384;
-            margin-bottom: 25px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            color: #c0392b;
+            margin-bottom: 30px;
         }
 
-        p, li {
-            font-size: 1.5rem;
-            line-height: 1.7;
-            max-width: 900px;
-            margin: 15px auto;
-        }
-
-        b, strong {
-            color: #c71585;
-            font-weight: 900;
-            background: linear-gradient(120deg, #ffe4e1 0%, #ffb6c1 100%);
-            padding: 3px 10px;
-            border-radius: 10px;
-            box-shadow: 0 3px 8px rgba(255, 105, 180, 0.2);
+        p {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
         }
 
         ul {
-            list-style: none;
-            padding: 0;
             text-align: left;
-            display: inline-block;
-        }
-
-        li::before {
-            content: "🎀 ";
-            color: var(--accent);
             font-size: 1.3rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
         }
 
-        .img-wrapper {
-            margin: 25px 0;
-            border-radius: 30px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            border: 8px solid white;
-            transition: transform 0.5s ease, box-shadow 0.5s ease;
-            height: 450px; /* Фиксированная высота для стабильности */
-            width: 100%;
-            max-width: 800px;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        li {
+            margin-bottom: 10px;
         }
 
-        .img-wrapper:hover {
-            transform: scale(1.02) rotate(1deg);
-            box-shadow: 0 30px 60px rgba(255, 105, 180, 0.3);
+        /* Изображения */
+        .slide-img {
+            max-width: 80%;
+            max-height: 45vh;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin: 20px 0;
+            border: 5px solid #fff;
         }
 
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; /* Картинка всегда видна целиком */
-            display: block;
-        }
-
+        /* Кнопки навигации */
         .nav-btn {
             position: absolute;
-            bottom: 40px;
-            background: white;
-            border: 3px solid var(--primary);
-            padding: 18px 40px;
-            border-radius: 60px;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 900;
-            font-size: 1.3rem;
-            color: var(--accent);
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(211, 84, 0, 0.8);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 2rem;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
-            transition: all 0.3s ease;
-            z-index: 100;
+            border-radius: 50%;
+            transition: all 0.3s;
+            z-index: 10;
         }
 
         .nav-btn:hover {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4);
+            background-color: #e67e22;
+            transform: translateY(-50%) scale(1.1);
         }
 
-        #prevBtn { left: 60px; }
-        #nextBtn { right: 60px; }
+        .prev { left: 30px; }
+        .next { right: 30px; }
 
-        .page-indicator {
+        /* Индикатор слайдов */
+        .slide-counter {
             position: absolute;
-            bottom: 55px;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
-            font-weight: 900;
-            color: var(--accent);
-            background: rgba(255,255,255,0.95);
-            padding: 10px 25px;
-            border-radius: 30px;
-            border: 3px solid var(--primary);
-            z-index: 100;
             font-size: 1.2rem;
+            color: #7f8c8d;
+            background: rgba(255,255,255,0.7);
+            padding: 5px 15px;
+            border-radius: 20px;
         }
 
-        .content-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 60px;
-            width: 100%;
-            height: 100%;
-        }
-        
-        .text-block { flex: 1; text-align: left; }
-        .image-block { flex: 1; display: flex; justify-content: center; }
-
-        @media (max-width: 1100px) {
-            .content-row { flex-direction: column; gap: 30px; }
-            .text-block { text-align: center; }
-            h1 { font-size: 3rem; }
-            h2 { font-size: 2.2rem; }
-            p, li { font-size: 1.2rem; }
-            .img-wrapper { height: 300px; }
-            .nav-btn { padding: 15px 30px; font-size: 1.1rem; }
-            #prevBtn { left: 30px; }
-            #nextBtn { right: 30px; }
+        /* Декоративные элементы фона */
+        .bg-pattern {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(#e67e22 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.05;
+            z-index: -1;
+            pointer-events: none;
         }
 
-        .slide.active .animate-in {
-            animation: fadeInUp 1s ease forwards;
-            opacity: 0;
-        }
-        .slide.active .delay-1 { animation-delay: 0.3s; }
-        .slide.active .delay-2 { animation-delay: 0.6s; }
-        .slide.active .delay-3 { animation-delay: 0.9s; }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* Адаптивность для мобильных */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            p, ul { font-size: 1rem; }
+            .slide-img { max-width: 95%; max-height: 35vh; }
+            .nav-btn { padding: 10px 15px; font-size: 1.5rem; }
         }
     </style>
 </head>
 <body>
 
-<div class="slider-container">
-    
-    <!-- Slide 1: Title -->
+<div class="presentation-container">
+    <div class="bg-pattern"></div>
+
+    <!-- СЛАЙД 1: Титульный -->
     <div class="slide active">
-        <h1 class="animate-in">Крещение Руси 🇷🇺✨</h1>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Vasnetsov_Baptism.jpg/1024px-Vasnetsov_Baptism.jpg" alt="Крещение Руси Васнецов">
-        </div>
-        <p class="animate-in delay-2" style="font-size: 1.7rem;">
-            <b>988 год</b> — поворотный момент!<br>
-            Как языческая Русь стала христианской державой 💖
-        </p>
+        <h1>🥞 МАСЛЕНИЦА 🥞</h1>
+        <p style="font-size: 1.8rem; color: #555;">Древний славянский праздник проводов зимы и встречи весны</p>
+        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/5ebd27a92-98b4-4eb1-bdba-43a8e289fa7d2806.png" alt="Девушка в русском народном костюме с блинами" class="slide-img">
+        <p><i>Нажмите стрелку вправо или кнопку «Далее», чтобы начать</i></p>
     </div>
 
-    <!-- Slide 2: Vladimir -->
+    <!-- СЛАЙД 2: История -->
     <div class="slide">
-        <h2 class="animate-in">Князь Владимир 👑</h2>
-        <div class="content-row">
-            <div class="image-block animate-in delay-1">
-                <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Vladimir_Svyatoslavich.jpg" alt="Владимир Святославич">
-                </div>
-            </div>
-            <div class="text-block animate-in delay-2">
-                <p>Младший сын <b>Святослава Игоревича</b>.</p>
-                <p>До крещения был известен как <b>"Владимир Красное Солнышко"</b>.</p>
-                <p>Правил с <b>980 по 1015 год</b>.</p>
-            </div>
-        </div>
+        <h2>📜 История праздника</h2>
+        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/5ebd27a92-98b4-4eb1-bdba-43a8e289fa7d3157.png" alt="Народные гуляния в старинных костюмах" class="slide-img">
+        <p>Масленица — один из самых древних праздников на Руси. Изначально это был языческий обряд, связанный с весенним солнцеворотом и прославлением бога солнца Ярилы [[3]].</p>
+        <p>С принятием христианства праздник не исчез, а органично вплелся в церковный календарь, став неделей перед Великим постом [[1]].</p>
     </div>
 
-    <!-- Slide 3: Pagan Rus -->
+    <!-- СЛАЙД 3: Символы (Блины) -->
     <div class="slide">
-        <h2 class="animate-in">Языческая Русь 🌲🔥</h2>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Ivanov_pagan_rus.jpg/1024px-Ivanov_pagan_rus.jpg" alt="Язычники Иванов">
-        </div>
-        <ul class="animate-in delay-2">
-            <li>Поклонение силам природы: <b>Перуну</b>, <b>Велесу</b>, <b>Мокоши</b>.</li>
-            <li>Жертвоприношения и идолы в Киеве.</li>
-            <li>Разрозненность племен.</li>
+        <h2>☀️ Главный символ — Блины</h2>
+        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/4ebd27a92-98b4-4eb1-bdba-43a8e289fa7d4897.png" alt="Стопка румяных блинов с красной икрой" class="slide-img">
+        <p>Круглые, горячие и золотистые блины символизируют солнце, которое люди «запекали» на сковороде, чтобы призвать тепло и урожай [[10]].</p>
+        <ul>
+            <li>Первый блин часто отдавали бедным или оставляли для усопших предков.</li>
+            <li>Пекли блины из разных видов муки: пшеничной, гречишной, овсяной.</li>
+            <li>Ели их со сметаной, маслом, медом, икрой и грибами.</li>
         </ul>
     </div>
 
-    <!-- Slide 4: Choice of Faith -->
+    <!-- СЛАЙД 4: Чучело Масленицы -->
     <div class="slide">
-        <h2 class="animate-in">Выбор Веры ⚖️✨</h2>
-        <p class="animate-in delay-1">В <b>986 году</b> к Владимиру пришли послы:</p>
-        <div class="content-row animate-in delay-2">
-            <div class="text-block">
-                <ul>
-                    <li><b>Волжские булгары</b> (Ислам): запрет на вино.</li>
-                    <li><b>Немцы</b> (Католицизм): строгие посты.</li>
-                    <li><b>Хазары</b> (Иудаизм): потеря Иерусалима.</li>
-                    <li><b>Грек</b> (Православие): красота богослужения.</li>
-                </ul>
-            </div>
-            <div class="image-block">
-                <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Vasnetsov_baptism_vladimir.jpg/800px-Vasnetsov_baptism_vladimir.jpg" alt="Выбор веры Васнецов">
-                </div>
-            </div>
-        </div>
+        <h2>🔥 Сжигание чучела</h2>
+        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/0ebd27a92-98b4-4eb1-bdba-43a8e289fa7d9905.png" alt="Горящее чучело Масленицы на площади" class="slide-img">
+        <p>Кульминацией праздника было изготовление и последующее сожжение соломенного чучела Зимы.</p>
+        <p>Этот ритуал символизировал уничтожение старого, холодного и мрачного, чтобы освободить дорогу новой жизни, теплу и плодородию [[2]].</p>
+        <p>Пепел развеивали по полям, веря, что это принесет богатый урожай.</p>
     </div>
 
-    <!-- Slide 5: Test in Constantinople -->
+    <!-- СЛАЙД 5: Дни недели -->
     <div class="slide">
-        <h2 class="animate-in">Софийский Собор 🏛️💫</h2>
-        <div class="content-row">
-            <div class="image-block animate-in delay-1">
-                <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Hagia_Sophia_Mars_2013.jpg/1024px-Hagia_Sophia_Mars_2013.jpg" alt="София Константинопольская">
-                </div>
-            </div>
-            <div class="text-block animate-in delay-2">
-                <p>Послы посетили <b>Константинополь</b>.</p>
-                <p>Увидев службу в <b>Святой Софии</b>, они сказали:</p>
-                <p style="font-style: italic; color: var(--accent); font-weight: bold; font-size: 1.6rem;">"Не ведали, на небе мы были или на земле..."</p>
-            </div>
-        </div>
+        <h2>🗓️ Каждый день — особое значение</h2>
+        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/6ebd27a92-98b4-4eb1-bdba-43a8e289fa7d6928.png" alt="Застолье с самоваром и блинами на улице" class="slide-img">
+        <ul style="text-align: left;">
+            <li><b>Понедельник (Встреча):</b> Начало праздника, первые блины, сооружение гор.</li>
+            <li><b>Вторник (Заигрыши):</b> Катания на санях, смотрины невест.</li>
+            <li><b>Среда (Лакомка):</b> Зятья идут к тещам на блины.</li>
+            <li><b>Четверг (Разгул):</b> Самые массовые гуляния, кулачные бои, штурм снежного городка.</li>
+            <li><b>Пятница (Тёщины вечерки):</b> Теперь теща идет в гости к зятю.</li>
+            <li><b>Суббота (Золовкины посиделки):</b> Невестки угощают золовок.</li>
+            <li><b>Воскресенье (Проводы):</b> Прощание, сжигание чучела, прощение обид.</li>
+        </ul>
     </div>
 
-    <!-- Slide 6: Capture of Korsun -->
+    <!-- СЛАЙД 6: Традиции и забавы -->
     <div class="slide">
-        <h2 class="animate-in">Взятие Корсуни ⚔️🏰</h2>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Korsun_chersonesos.jpg/1024px-Korsun_chersonesos.jpg" alt="Херсонес Таврический">
-        </div>
-        <p class="animate-in delay-2">
-            В <b>988 году</b> Владимир осадил город <b>Корсунь (Херсонес)</b>.
-        </p>
-        <p class="animate-in delay-3">
-            Он потребовал в жены сестру императора <b>Анну</b>.
-        </p>
+        <h2>🎭 Народные забавы</h2>
+        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/3ebd27a92-98b4-4eb1-bdba-43a8e289fa7d2168.png" alt="Артисты в ярких костюмах на сцене" class="slide-img">
+        <p>Масленичная неделя была наполнена активностями:</p>
+        <ul>
+            <li>❄️ <b>Катание с ледяных гор:</b> считалось, что чем дальше скатишься, тем выше вырастет лен.</li>
+            <li>🐴 <b>Езда на тройках:</b> украшенных бубенцами и лентами.</li>
+            <li>🤼 <b>Кулачные бои:</b> демонстрация силы и удальства.</li>
+            <li>🎪 <b>Ярмарки:</b> продажа сувениров, сладостей и угощений.</li>
+        </ul>
     </div>
 
-    <!-- Slide 7: Baptism of Vladimir -->
+    <!-- СЛАЙД 7: Заключение -->
     <div class="slide">
-        <h2 class="animate-in">Крещение Князя 💧✝️</h2>
-        <div class="content-row">
-            <div class="text-block animate-in delay-1">
-                <p>Владимир принял крещение в <b>Корсуни</b>.</p>
-                <p>Его имя стало <b>Василий</b>.</p>
-                <p>Легенда гласит о духовном прозрении.</p>
-            </div>
-            <div class="image-block animate-in delay-2">
-                <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Baptism_of_Vladimir.jpg/800px-Baptism_of_Vladimir.jpg" alt="Крещение Владимира">
-                </div>
-            </div>
-        </div>
+        <h2>✨ Масленица сегодня</h2>
+        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/7ebd27a92-98b4-4eb1-bdba-43a8e289fa7d1204.png" alt="Высокая стопка домашних блинов" class="slide-img">
+        <p>Несмотря на прошедшие столетия, Масленица остается любимым праздником.</p>
+        <p>Она учит нас радоваться смене сезонов, ценить семейные традиции и, конечно же, вкусно готовить!</p>
+        <h3 style="color: #d35400; margin-top: 30px;">Приятного аппетита и теплой весны! ☀️</h3>
+        <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 20px; font-size: 1.2rem; cursor: pointer; background: #27ae60; color: white; border: none; border-radius: 5px;">Начать заново ↺</button>
     </div>
 
-    <!-- Slide 8: Marriage to Anna -->
-    <div class="slide">
-        <h2 class="animate-in">Царственная Невеста 👰💍</h2>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Anna_Porphyrogenita.jpg/600px-Anna_Porphyrogenita.jpg" alt="Анна Византийская">
-        </div>
-        <p class="animate-in delay-2">
-            Принцесса <b>Анна Порфирородная</b> стала женой Владимира.
-        </p>
-        <p class="animate-in delay-3">
-            Беспрецедентный шаг для Византии!
-        </p>
+    <!-- Навигация -->
+    <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+    <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+    
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">7</span>
     </div>
-
-    <!-- Slide 9: Destruction of Idols -->
-    <div class="slide">
-        <h2 class="animate-in">Гибель Идолов 🔨😢</h2>
-        <div class="content-row">
-            <div class="image-block animate-in delay-1">
-                <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Perun_falls.jpg/800px-Perun_falls.jpg" alt="Низвержение Перуна">
-                </div>
-            </div>
-            <div class="text-block animate-in delay-2">
-                <p>Владимир приказал сбросить идолов в Днепр.</p>
-                <p>Главного бога <b>Перуна</b> били палками.</p>
-                <p>Народ плакал, но вера менялась.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Slide 10: Baptism of Kiev -->
-    <div class="slide">
-        <h2 class="animate-in">Крещение Киева 🌊🙏</h2>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Kreshchenie_kievlyan.jpg/1024px-Kreshchenie_kievlyan.jpg" alt="Крещение киевлян Лебедев">
-        </div>
-        <p class="animate-in delay-2">
-            <b>28 июля 988 года</b> — массовое крещение в <b>Днепре</b>.
-        </p>
-        <p class="animate-in delay-3">
-            <b>"Кто не придет завтра на реку — тот мне враг!"</b>
-        </p>
-    </div>
-
-    <!-- Slide 11: Spread of Christianity -->
-    <div class="slide">
-        <h2 class="animate-in">Распространение Веры 🗺️⛪</h2>
-        <div class="content-row">
-            <div class="text-block animate-in delay-1">
-                <p>Процесс шел не мгновенно:</p>
-                <ul>
-                    <li><b>Новгород</b>: крещен в <b>990 году</b>.</li>
-                    <li><b>Ростов, Муром</b>: сопротивление долго.</li>
-                    <li>Сохранялось двоеверие.</li>
-                </ul>
-            </div>
-            <div class="image-block animate-in delay-2">
-                <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Map_of_Kievan_Rus_in_10th_century.png/800px-Map_of_Kievan_Rus_in_10th_century.png" alt="Карта Руси">
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Slide 12: Church Construction -->
-    <div class="slide">
-        <h2 class="animate-in">Десятинная Церковь 🏛️💰</h2>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Tithes_Church_reconstruction.jpg/800px-Tithes_Church_reconstruction.jpg" alt="Десятинная церковь">
-        </div>
-        <p class="animate-in delay-2">
-            Первый каменный храм (<b>989–996 гг.</b>).
-        </p>
-        <p class="animate-in delay-3">
-            Владимир выделил <b>десятину</b> (10%) доходов.
-        </p>
-    </div>
-
-    <!-- Slide 13: Cultural Impact -->
-    <div class="slide">
-        <h2 class="animate-in">Культурный Взрыв 📜🎨</h2>
-        <div class="content-row">
-            <div class="image-block animate-in delay-1">
-                <div class="img-wrapper">
-                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Ostromir_Gospels_1.jpg/800px-Ostromir_Gospels_1.jpg" alt="Остромирово Евангелие">
-                </div>
-            </div>
-            <div class="text-block animate-in delay-2">
-                <ul>
-                    <li><b>Кириллическая письменность</b>.</li>
-                    <li>Развитие <b>каменного зодчества</b>.</li>
-                    <li>Новые нравственные нормы.</li>
-                    <li>Вхождение в семью <b>европейских народов</b>.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-
-    <!-- Slide 14: Significance -->
-    <div class="slide">
-        <h2 class="animate-in">Историческое Значение 🌟🕊️</h2>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Monument_to_St._Vladimir_in_Kyiv.jpg/800px-Monument_to_St._Vladimir_in_Kyiv.jpg" alt="Памятник Владимиру в Киеве">
-        </div>
-        <p class="animate-in delay-2">
-            Объединение племен в <b>единую народность</b>.
-        </p>
-        <p class="animate-in delay-3">
-            Укрепление авторитета государства.
-        </p>
-    </div>
-
-    <!-- Slide 15: Conclusion -->
-    <div class="slide">
-        <h1 class="animate-in">Спасибо! 💖🎀</h1>
-        <div class="img-wrapper animate-in delay-1">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Saint_Vladimir_icon.jpg/600px-Saint_Vladimir_icon.jpg" alt="Икона Святого Владимира">
-        </div>
-        <p class="animate-in delay-2" style="font-size: 1.5rem;">
-            <b>Владимир Святой</b> — <b>Креститель Руси</b>.
-        </p>
-        <p class="animate-in delay-3" style="color: var(--accent); font-weight: bold; margin-top: 25px;">
-            Вопросы? ✨
-        </p>
-    </div>
-
-    <!-- Controls -->
-    <button id="prevBtn" class="nav-btn">⬅ Назад</button>
-    <div class="page-indicator"><span id="currentSlide">1</span> / 15</div>
-    <button id="nextBtn" class="nav-btn">Далее ➡</button>
-
 </div>
 
 <script>
+    let currentSlideIndex = 0;
     const slides = document.querySelectorAll('.slide');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const indicator = document.getElementById('currentSlide');
-    let current = 0;
+    const totalSlides = slides.length;
+    const currentSlideEl = document.getElementById('current-slide');
+    const totalSlidesEl = document.getElementById('total-slides');
+
+    // Инициализация счетчика
+    totalSlidesEl.textContent = totalSlides;
 
     function showSlide(index) {
-        slides.forEach((slide) => {
-            slide.classList.remove('active');
-        });
-        
-        if (index >= slides.length) current = 0;
-        else if (index < 0) current = slides.length - 1;
-        else current = index;
+        // Циклическая прокрутка
+        if (index >= totalSlides) index = 0;
+        if (index < 0) index = totalSlides - 1;
 
-        slides[current].classList.add('active');
-        indicator.textContent = current + 1;
+        // Скрываем все слайды
+        slides.forEach(slide => slide.classList.remove('active'));
+        
+        // Показываем нужный
+        slides[index].classList.add('active');
+        
+        // Обновляем индекс и счетчик
+        currentSlideIndex = index;
+        currentSlideEl.textContent = currentSlideIndex + 1;
     }
 
-    nextBtn.addEventListener('click', () => showSlide(current + 1));
-    prevBtn.addEventListener('click', () => showSlide(current - 1));
+    function changeSlide(direction) {
+        showSlide(currentSlideIndex + direction);
+    }
 
+    // Управление с клавиатуры
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') showSlide(current + 1);
-        if (e.key === 'ArrowLeft') showSlide(current - 1);
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            changeSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+            changeSlide(-1);
+        }
     });
 
-    showSlide(0);
+    // Поддержка свайпов на мобильных устройствах
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+    });
+
+    document.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].screenX;
+        handleSwipe();
+    });
+
+    function handleSwipe() {
+        if (touchEndX < touchStartX - 50) changeSlide(1); // Свайп влево -> следующий
+        if (touchEndX > touchStartX + 50) changeSlide(-1); // Свайп вправо -> предыдущий
+    }
 </script>
 
 </body>
