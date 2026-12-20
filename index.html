@@ -1,299 +1,732 @@
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Презентация: Масленица</title>
-    <style>
-        /* Основные стили страницы */
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #fdf6e3; /* Теплый кремовый фон */
-            color: #333;
-            overflow: hidden; /* Убираем прокрутку для эффекта слайдов */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Крещение Руси (988 год) — Интерактивная презентация</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
 
-        /* Контейнер презентации */
-        .presentation-container {
-            width: 100vw;
-            height: 100vh;
-            position: relative;
-        }
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg-deep: #0b0e14;
+      --bg-wine: #1a1016;
+      --parchment: #f5ebd6;
+    }
 
-        /* Стили слайда */
-        .slide {
-            display: none; /* Скрываем все слайды по умолчанию */
-            width: 100%;
-            height: 100%;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 40px;
-            box-sizing: border-box;
-            animation: fadeIn 0.8s ease-in-out;
-        }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
 
-        .slide.active {
-            display: flex; /* Показываем активный слайд */
-        }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #1c1624 0%, #0d111a 48%, #07090e 100%);
+      color: var(--parchment);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
 
-        /* Анимация появления */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .font-serif-title {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
 
-        /* Типографика */
-        h1 {
-            font-size: 4rem;
-            color: #d35400; /* Оранжевый цвет огня/блинов */
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-        }
+    /* Тонкий орнаментальный фон */
+    .bg-pattern {
+      background-image:
+        radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(125deg, rgba(120, 24, 42, 0.16) 0%, rgba(11, 14, 20, 0) 45%, rgba(212, 175, 55, 0.07) 100%);
+      background-size: 28px 28px, 100% 100%;
+    }
 
-        h2 {
-            font-size: 2.5rem;
-            color: #c0392b;
-            margin-bottom: 30px;
-        }
+    /* Золотая градиентная линия */
+    .gold-divider {
+      height: 2px;
+      background: linear-gradient(90deg, rgba(212,175,55,0) 0%, #d4af37 35%, #f3e5ab 50%, #d4af37 65%, rgba(212,175,55,0) 100%);
+    }
 
-        p {
-            font-size: 1.4rem;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 0 auto 20px auto;
-        }
+    /* Анимация появления слайда */
+    .slide-enter {
+      animation: slideFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
-        ul {
-            text-align: left;
-            font-size: 1.3rem;
-            line-height: 1.8;
-            max-width: 700px;
-            margin: 0 auto;
-        }
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
 
-        li {
-            margin-bottom: 10px;
-        }
+    /* Кастомный скроллбар для текста на маленьких экранах */
+    .text-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .text-scroll::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 999px;
+    }
+    .text-scroll::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.45);
+      border-radius: 999px;
+    }
 
-        /* Изображения */
-        .slide-img {
-            max-width: 80%;
-            max-height: 45vh;
-            object-fit: contain;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            margin: 20px 0;
-            border: 5px solid #fff;
-        }
+    /* Бейдж кликов на 21-м слайде */
+    .tap-badge {
+      transition: transform 0.18s ease, opacity 0.25s ease;
+    }
+    .tap-pop {
+      animation: popScale 0.28s ease;
+    }
+    @keyframes popScale {
+      0% { transform: translate(-50%, -50%) scale(0.85); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
 
-        /* Кнопки навигации */
-        .nav-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background-color: rgba(211, 84, 0, 0.8);
-            color: white;
-            border: none;
-            padding: 15px 25px;
-            font-size: 2rem;
-            cursor: pointer;
-            border-radius: 50%;
-            transition: all 0.3s;
-            z-index: 10;
-        }
-
-        .nav-btn:hover {
-            background-color: #e67e22;
-            transform: translateY(-50%) scale(1.1);
-        }
-
-        .prev { left: 30px; }
-        .next { right: 30px; }
-
-        /* Индикатор слайдов */
-        .slide-counter {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 1.2rem;
-            color: #7f8c8d;
-            background: rgba(255,255,255,0.7);
-            padding: 5px 15px;
-            border-radius: 20px;
-        }
-
-        /* Декоративные элементы фона */
-        .bg-pattern {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-image: radial-gradient(#e67e22 1px, transparent 1px);
-            background-size: 30px 30px;
-            opacity: 0.05;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        /* Адаптивность для мобильных */
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 1.8rem; }
-            p, ul { font-size: 1rem; }
-            .slide-img { max-width: 95%; max-height: 35vh; }
-            .nav-btn { padding: 10px 15px; font-size: 1.5rem; }
-        }
-    </style>
+    /* Стилизация кнопок управления */
+    .ctrl-btn {
+      backdrop-filter: blur(12px);
+      background: rgba(15, 19, 28, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: var(--parchment);
+      transition: all 0.2s ease;
+    }
+    .ctrl-btn:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.85);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .ctrl-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-pattern relative w-screen h-screen overflow-hidden">
 
-<div class="presentation-container">
-    <div class="bg-pattern"></div>
+  <!-- ВЕРХНИЙ ПРОГРЕСС-БАР -->
+  <div id="topProgressWrap" class="fixed top-0 left-0 w-full h-1.5 bg-white/10 z-40">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-[#8f6b19] via-[#d4af37] to-[#f7e7b4] transition-all duration-500 ease-out" style="width: 4.76%"></div>
+  </div>
 
-    <!-- СЛАЙД 1: Титульный -->
-    <div class="slide active">
-        <h1>🥞 МАСЛЕНИЦА 🥞</h1>
-        <p style="font-size: 1.8rem; color: #555;">Древний славянский праздник проводов зимы и встречи весны</p>
-        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/5ebd27a92-98b4-4eb1-bdba-43a8e289fa7d2806.png" alt="Девушка в русском народном костюме с блинами" class="slide-img">
-        <p><i>Нажмите стрелку вправо или кнопку «Далее», чтобы начать</i></p>
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ (скрывается на 21-м слайде, чтобы не мешать видео) -->
+  <header id="topBar" class="fixed top-1.5 left-0 w-full px-4 sm:px-8 py-3 flex items-center justify-between z-30 pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-3 bg-[#0d111a]/75 backdrop-blur-md border border-[#d4af37]/30 rounded-full px-4 py-1.5 shadow-lg">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#d4af37] shadow-[0_0_10px_#d4af37]"></span>
+      <span class="text-xs sm:text-sm tracking-widest uppercase text-[#f3e5ab] font-medium">Крещение Руси • 988 г.</span>
     </div>
 
-    <!-- СЛАЙД 2: История -->
-    <div class="slide">
-        <h2>📜 История праздника</h2>
-        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/5ebd27a92-98b4-4eb1-bdba-43a8e289fa7d3157.png" alt="Народные гуляния в старинных костюмах" class="slide-img">
-        <p>Масленица — один из самых древних праздников на Руси. Изначально это был языческий обряд, связанный с весенним солнцеворотом и прославлением бога солнца Ярилы [[3]].</p>
-        <p>С принятием христианства праздник не исчез, а органично вплелся в церковный календарь, став неделей перед Великим постом [[1]].</p>
+    <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+      <div id="slideCounter" class="text-xs sm:text-sm font-semibold tracking-wider text-[#f3e5ab] bg-[#0d111a]/75 backdrop-blur-md border border-[#d4af37]/30 rounded-full px-4 py-1.5">
+        1 / 21
+      </div>
+      <button id="fullscreenBtn" title="Полноэкранный режим (F)" class="ctrl-btn rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer">
+        <svg id="fsIcon" class="w-4 h-4 text-[#d4af37]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+        <span class="hidden sm:inline">Полный экран</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ОСНОВНОЙ КОНТЕЙНЕР СЛАЙДОВ 1–20 -->
+  <main id="slideStage" class="w-full h-full flex items-center justify-center pt-16 pb-20 px-4 sm:px-8 lg:px-12 overflow-hidden">
+    <!-- Содержимое слайда рендерится через JS -->
+  </main>
+
+  <!-- 21-Й СЛАЙД: ПОЛНОЭКРАННЫЙ ВИДЕО-ЭДИТ -->
+  <section id="editSlide" class="fixed inset-0 w-screen h-screen bg-black z-50 hidden overflow-hidden">
+    <!-- Видео на весь экран -->
+    <video
+      id="editVideo"
+      class="w-full h-full object-cover cursor-pointer"
+      autoplay
+      muted
+      playsinline
+      loop
+      preload="auto"
+    >
+      <source src="712eb9d795bdc06685490143b6eb28e8.mp4" type="video/mp4" />
+      <source src="1000017286.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Невидимый слой перехвата кликов (чтобы точно считать тройной клик и не давать паузу с 1 раза) -->
+    <div id="videoClickOverlay" class="absolute inset-0 z-10 cursor-pointer"></div>
+
+    <!-- Всплывающий весёлый бейдж при кликах -->
+    <div
+      id="tapBadge"
+      class="tap-badge pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 opacity-0 px-7 py-4 rounded-2xl bg-black/75 border-2 border-[#d4af37] backdrop-blur-md text-center shadow-[0_0_40px_rgba(212,175,55,0.45)]"
+    >
+      <div id="tapBadgeTitle" class="font-serif-title text-2xl sm:text-3xl font-bold text-[#f3e5ab]">Нажми ещё 2 раза!</div>
+      <div id="tapBadgeSub" class="text-xs sm:text-sm text-white/80 mt-1">Обычный клик не остановит этот шедевр</div>
     </div>
 
-    <!-- СЛАЙД 3: Символы (Блины) -->
-    <div class="slide">
-        <h2>☀️ Главный символ — Блины</h2>
-        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/4ebd27a92-98b4-4eb1-bdba-43a8e289fa7d4897.png" alt="Стопка румяных блинов с красной икрой" class="slide-img">
-        <p>Круглые, горячие и золотистые блины символизируют солнце, которое люди «запекали» на сковороде, чтобы призвать тепло и урожай [[10]].</p>
-        <ul>
-            <li>Первый блин часто отдавали бедным или оставляли для усопших предков.</li>
-            <li>Пекли блины из разных видов муки: пшеничной, гречишной, овсяной.</li>
-            <li>Ели их со сметаной, маслом, медом, икрой и грибами.</li>
-        </ul>
+    <!-- Верхний мини-бар на 21-м слайде -->
+    <div class="fixed top-4 left-4 right-4 z-40 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+      <div class="pointer-events-auto flex items-center gap-2 bg-black/65 backdrop-blur-md border border-[#d4af37]/50 rounded-full px-4 py-1.5">
+        <span class="text-xs sm:text-sm font-semibold text-[#f3e5ab]">21 / 21 • ФИНАЛЬНЫЙ ЭДИТ</span>
+      </div>
+
+      <div class="pointer-events-auto flex flex-wrap items-center gap-2">
+        <button id="unmuteBtn" class="ctrl-btn rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium flex items-center gap-1.5 cursor-pointer">
+          <span>🔊</span>
+          <span id="unmuteText">Включить звук</span>
+        </button>
+
+        <button id="fsEditBtn" class="ctrl-btn rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium cursor-pointer">
+          ⛶ Экран
+        </button>
+      </div>
     </div>
 
-    <!-- СЛАЙД 4: Чучело Масленицы -->
-    <div class="slide">
-        <h2>🔥 Сжигание чучела</h2>
-        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/0ebd27a92-98b4-4eb1-bdba-43a8e289fa7d9905.png" alt="Горящее чучело Масленицы на площади" class="slide-img">
-        <p>Кульминацией праздника было изготовление и последующее сожжение соломенного чучела Зимы.</p>
-        <p>Этот ритуал символизировал уничтожение старого, холодного и мрачного, чтобы освободить дорогу новой жизни, теплу и плодородию [[2]].</p>
-        <p>Пепел развеивали по полям, веря, что это принесет богатый урожай.</p>
+    <!-- Нижняя панель возврата на 21-м слайде -->
+    <div class="fixed bottom-4 left-4 right-4 z-40 flex items-center justify-between pointer-events-none">
+      <button id="backFromEditBtn" class="pointer-events-auto ctrl-btn rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2 cursor-pointer">
+        <span>←</span>
+        <span>Назад к презентации</span>
+      </button>
+      <div class="pointer-events-auto text-xs text-white/80 bg-black/60 backdrop-blur-md border border-white/15 rounded-full px-4 py-2">
+        Пауза / Старт: нажми на видео <span class="text-[#d4af37] font-bold">3 раза подряд</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (для слайдов 1–20) -->
+  <footer id="bottomNav" class="fixed bottom-0 left-0 w-full px-4 sm:px-8 py-4 flex items-center justify-between z-30 pointer-events-none">
+    <button id="prevBtn" class="pointer-events-auto ctrl-btn rounded-full px-5 py-2.5 text-sm font-medium flex items-center gap-2 cursor-pointer">
+      <span>←</span>
+      <span>Назад</span>
+    </button>
+
+    <div class="hidden md:flex items-center gap-2 text-xs text-white/55 tracking-wide">
+      <span>Управление:</span>
+      <kbd class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[#f3e5ab]">←</kbd>
+      <kbd class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[#f3e5ab]">→</kbd>
+      <kbd class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[#f3e5ab]">Space</kbd>
+      <span class="mx-1">•</span>
+      <kbd class="px-2 py-0.5 rounded bg-white/10 border border-white/15 text-[#f3e5ab]">F</kbd>
+      <span>полный экран</span>
     </div>
 
-    <!-- СЛАЙД 5: Дни недели -->
-    <div class="slide">
-        <h2>🗓️ Каждый день — особое значение</h2>
-        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/6ebd27a92-98b4-4eb1-bdba-43a8e289fa7d6928.png" alt="Застолье с самоваром и блинами на улице" class="slide-img">
-        <ul style="text-align: left;">
-            <li><b>Понедельник (Встреча):</b> Начало праздника, первые блины, сооружение гор.</li>
-            <li><b>Вторник (Заигрыши):</b> Катания на санях, смотрины невест.</li>
-            <li><b>Среда (Лакомка):</b> Зятья идут к тещам на блины.</li>
-            <li><b>Четверг (Разгул):</b> Самые массовые гуляния, кулачные бои, штурм снежного городка.</li>
-            <li><b>Пятница (Тёщины вечерки):</b> Теперь теща идет в гости к зятю.</li>
-            <li><b>Суббота (Золовкины посиделки):</b> Невестки угощают золовок.</li>
-            <li><b>Воскресенье (Проводы):</b> Прощание, сжигание чучела, прощение обид.</li>
-        </ul>
-    </div>
+    <button id="nextBtn" class="pointer-events-auto ctrl-btn rounded-full px-5 py-2.5 text-sm font-semibold flex items-center gap-2 cursor-pointer border-[#d4af37]/70 text-[#f3e5ab]">
+      <span id="nextBtnText">Вперёд</span>
+      <span>→</span>
+    </button>
+  </footer>
 
-    <!-- СЛАЙД 6: Традиции и забавы -->
-    <div class="slide">
-        <h2>🎭 Народные забавы</h2>
-        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/3ebd27a92-98b4-4eb1-bdba-43a8e289fa7d2168.png" alt="Артисты в ярких костюмах на сцене" class="slide-img">
-        <p>Масленичная неделя была наполнена активностями:</p>
-        <ul>
-            <li>❄️ <b>Катание с ледяных гор:</b> считалось, что чем дальше скатишься, тем выше вырастет лен.</li>
-            <li>🐴 <b>Езда на тройках:</b> украшенных бубенцами и лентами.</li>
-            <li>🤼 <b>Кулачные бои:</b> демонстрация силы и удальства.</li>
-            <li>🎪 <b>Ярмарки:</b> продажа сувениров, сладостей и угощений.</li>
-        </ul>
-    </div>
+  <script>
+    // =========================================================================
+    // ДАННЫЕ 20 СОДЕРЖАТЕЛЬНЫХ СЛАЙДОВ ПРО КРЕЩЕНИЕ РУСИ (988 ГОД)
+    // На каждом слайде минимум 5 развёрнутых исторических предложений +
+    // надёжная тематическая SVG-иллюстрация (fallback) + Wikimedia URL.
+    // =========================================================================
+    const SLIDES = [
+      {
+        num: 1,
+        year: "988 год • Титульный слайд",
+        title: "Крещение Руси — переломный момент истории",
+        subtitle: "Выбор веры, изменивший судьбу восточнославянской цивилизации",
+        text: "В 988 году киевский князь Владимир Святославич принял решение крестить Древнерусское государство по восточному христианскому обряду, заимствованному из Византии. Это событие стало не просто сменой религиозных представлений, а подлинным цивилизационным поворотом для всех восточнославянских племён. Принятие христианства объединило разрозненные земли вокруг единого духовного центра в Киеве и укрепило власть великого князя. Русь вошла в семью крупнейших европейских держав того времени, получив доступ к богатейшему наследию античной и византийской культуры. С этого момента началась новая эпоха в истории письменности, искусства, архитектуры, законодательства и государственного строительства.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Lebedev_Kreshchenie_Kievlian.jpg/960px-Lebedev_Kreshchenie_Kievlian.jpg",
+        svgType: "domes"
+      },
+      {
+        num: 2,
+        year: "IX–X века • Древняя Русь",
+        title: "Древняя Русь накануне перемен: языческий пантеон",
+        subtitle: "Многобожие, силы природы и родовые культы восточных славян",
+        text: "До принятия христианства восточные славяне исповедовали язычество, основанное на обожествлении стихий, небесных светил и духов предков. Каждое племя и даже отдельная община могли почитать своих собственных богов, совершая обряды в священных рощах, у рек и на открытых капищах. Главными покровителями считались бог грома и войны Перун, бог солнца Даждьбог, повелитель ветров Стрибог, покровитель скота и богатства Велес и богиня земли Мокошь. Такая религиозная раздробленность затрудняла формирование единого государственного самосознания на огромных просторах от Балтики до Чёрного моря. Молодой Киевской Руси остро требовалась общая идеологическая опора, способная сплотить разные народы и племена.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Perun_by_M._Presnyakov.jpg/800px-Perun_by_M._Presnyakov.jpg",
+        svgType: "pagan"
+      },
+      {
+        num: 3,
+        year: "980 год • Киев",
+        title: "Попытка языческой реформы князя Владимира",
+        subtitle: "Создание единого пантеона на киевском холме",
+        text: "Сразу после утверждения на киевском престоле в 980 году князь Владимир предпринял масштабную попытку упорядочить и обновить языческую веру. По его приказу рядом с княжеским теремом на высоком холме были установлены деревянные изваяния шести главных богов во главе с Перуном, у которого была серебряная голова и золотые усы. Этой реформой правитель стремился превратить Киев в общий сакральный центр для всех подвластных земель и возвысить княжескую дружину. Однако языческая реформа не принесла желаемого результата, поскольку многие племена продолжали поклоняться местным духам и не желали признавать главенство киевских идолов. Вскоре Владимир осознал, что древнее многобожие исчерпало свои возможности и не отвечает задачам растущей державы.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Vladimir_Svyatoslavich_by_V._Vasnetsov.jpg/800px-Vladimir_Svyatoslavich_by_V._Vasnetsov.jpg",
+        svgType: "vladimir"
+      },
+      {
+        num: 4,
+        year: "Конец X века • Внешние факторы",
+        title: "Предпосылки принятия христианства: политика и торговля",
+        subtitle: "Путь «из варяг в греки» и международный престиж",
+        text: "Внешнеполитические и экономические интересы Киевской Руси напрямую подталкивали её правителей к сближению с христианским миром. Знаменитый торговый путь «из варяг в греки» связывал русские города с богатым Константинополем, где русские купцы регулярно знакомились с византийской культурой и храмами. Для европейских монархов языческое государство оставалось ненадёжным и далёким партнёром, с которым редко заключались равноправные династические браки. Принятие единой мировой религии позволяло Киеву говорить на равных с императорами Византии, германскими королями и соседними правителями. Кроме того, христианская идея единого Бога идеально соответствовала укреплению единоличной власти великого князя.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Roerich_Guests_from_Overseas.jpg/960px-Roerich_Guests_from_Overseas.jpg",
+        svgType: "ships"
+      },
+      {
+        num: 5,
+        year: "957 год • Предшественники",
+        title: "Христианские связи до 988 года: княгиня Ольга",
+        subtitle: "Первая правительница Руси, принявшая крещение",
+        text: "Христианство начало проникать на русские земли задолго до официального крещения, особенно среди знати и дружинников, служивших в Византии. Ярким примером стала бабка Владимира — мудрая киевская княгиня Ольга, которая первой из правителей Руси лично приняла христианство. В 957 году она совершила торжественное путешествие в Константинополь, где была с великими почестями принята императором Константином Багрянородным. Хотя её сын Святослав остался верен языческим традициям предков, сама Ольга построила в Киеве первый деревянный храм святой Софии. Её пример и глубокое уважение к новой вере оказали огромное влияние на формирование мировоззрения будущего крестителя Руси.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Princess_Olga_of_Kiev_by_N._Roerich.jpg/800px-Princess_Olga_of_Kiev_by_N._Roerich.jpg",
+        svgType: "cross"
+      },
+      {
+        num: 6,
+        year: "986 год • Летописное предание",
+        title: "«Выбор вер» по «Повести временных лет»",
+        subtitle: "Знаменитое испытание религий в Киеве",
+        text: "Согласно знаменитому рассказу «Повести временных лет», в 986 году к князю Владимиру прибыли послы от разных народов, предлагая ему принять свою веру. Волжские булгары рассказывали об исламе, посланники папы римского проповедовали западное христианство, а хазарские евреи знакомили князя с иудаизмом. В завершение в Киев прибыл византийский философ-грек, который подробно и убедительно изложил суть православного учения. Он показал князю полотно с изображением Страшного суда, произведшее на Владимира глубокое впечатление и заставившее его серьёзно задуматься о вечной жизни. Летописный сюжет символизирует осознанный и вдумчивый выбор будущего пути всей древнерусской цивилизации.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Ivan_Egger_Vladimir_and_Greek_Philosopher.jpg/960px-Ivan_Egger_Vladimir_and_Greek_Philosopher.jpg",
+        svgType: "scroll"
+      },
+      {
+        num: 7,
+        year: "987 год • Дипломатия",
+        title: "Посольства Владимира в разные земли",
+        subtitle: "Совет бояр и отправка мудрых мужей для проверки обрядов",
+        text: "Не желая принимать судьбоносное решение в спешке, князь Владимир созвал совет бояр и городских старцев, чтобы обсудить услышанные проповеди. Старейшины справедливо посоветовали князю отправить десять «добрых и смышлёных мужей» в чужие страны для личного знакомства с богослужениями. Русские послы побывали у волжских булгар, в немецких землях и в столице Византии — великом Константинополе. Им предстояло своими глазами увидеть, как молятся разные народы, насколько величественны их храмы и какое впечатление производит вера на душу человека. Этот рассказ подчёркивает, что Русь стремилась не к слепому подчинению, а к пониманию красоты и глубины новой духовной традиции.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Kievan_Rus_envoys.jpg/960px-Kievan_Rus_envoys.jpg",
+        svgType: "scroll"
+      },
+      {
+        num: 8,
+        year: "987 год • Константинополь",
+        title: "Впечатления послов от Софийского собора",
+        subtitle: "«Не знали — на небе или на земле мы были»",
+        text: "Наиболее сильное и незабываемое впечатление на русских посланников произвело богослужение в главном храме Византии — соборе Святой Софии в Константинополе. Огромное золочёное пространство под гигантским куполом, сияние тысяч свечей, мерцание мозаик и торжественное пение хора поразили их воображение. Вернувшись в Киев, послы с восторгом доложили князю: «И не знали — на небе или на земле мы были, ибо нет на земле такого зрелища и красоты такой». Этот легендарный отзыв стал решающим аргументом в пользу восточного христианства, где огромное значение придавалось гармонии образа, света и молитвы. Именно эстетика византийского храма впоследствии легла в основу всей древнерусской архитектуры и иконописи.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/960px-Hagia_Sophia_Mars_2013.jpg",
+        svgType: "sophia"
+      },
+      {
+        num: 9,
+        year: "988 год • Крым",
+        title: "Осада Корсуни (Херсонеса) и союз с Византией",
+        subtitle: "Военная победа и дипломатическое соглашение",
+        text: "В 988 году в Византии вспыхнул опасный мятеж, и императоры Василий II и Константин VIII обратились за военной помощью к киевскому князю Владимиру. Русская дружина оказала союзникам решающую поддержку, после чего Владимир потребовал выполнения обещания — руки порфирородной царевны Анны. Чтобы ускорить переговоры и показать свою силу, князь осадил и взял богатый византийский город Корсунь, древний Херсонес в Крыму. Осада завершилась убедительной победой русичей, и византийские правители вынуждены были согласиться на династический брак. Единственным обязательным условием союза стало личное крещение киевского князя в христианскую веру.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Chersonesos_Taurica_Basilica.jpg/960px-Chersonesos_Taurica_Basilica.jpg",
+        svgType: "ships"
+      },
+      {
+        num: 10,
+        year: "988 год • Таинство крещения",
+        title: "Личное крещение князя Владимира и брак с царевной Анной",
+        subtitle: "Обретение имени Василий и союз двух держав",
+        text: "В Корсуни состоялось важнейшее событие — личное крещение князя Владимира, при котором он получил христианское имя Василий в честь византийского императора. Согласно летописному преданию, незадолго до таинства князь тяжело заболел и потерял зрение, но в момент крещения чудесным образом прозрел. Вскоре после этого в стенах корсунского храма было торжественно совершено венчание Владимира с византийской царевной Анной. Этот брак невероятно возвысил статус киевского правителя, ведь ранее византийские принцессы почти никогда не выходили замуж за иноземных государей. В знак доброй воли Владимир вернул Корсунь Византии и отправился в обратный путь в Киев со священниками, иконами и богослужебными книгами.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Baptism_of_St_Vladimir_by_V._Vasnetsov.jpg/960px-Baptism_of_St_Vladimir_by_V._Vasnetsov.jpg",
+        svgType: "vladimir"
+      },
+      {
+        num: 11,
+        year: "988 год • Киев",
+        title: "Возвращение в Киев и свержение идолов",
+        subtitle: "Прощание с прежними богами на берегах Днепра",
+        text: "Вернувшись в стольный Киев в сопровождении греческих священников и своей супруги Анны, князь Владимир приступил к решительным преобразованиям. По его повелению деревянные идолы, ещё недавно стоявшие на княжеском холме, были повержены на землю и порублены. Главного бога Перуна привязали к хвосту коня, проволокли по улицам города до берега Днепра и сбросили в быструю речную воду. Княжеские отроки следили, чтобы идол не пристал к берегу, пока течение не унесло его за днепровские пороги. Этот символический шаг наглядно показал жителям Киева, что эпоха древнего многобожия безвозвратно ушла в прошлое.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Perun_thrown_into_Dnieper.jpg/960px-Perun_thrown_into_Dnieper.jpg",
+        svgType: "river"
+      },
+      {
+        num: 12,
+        year: "988 год • Днепр",
+        title: "Крещение киевлян в водах Днепра",
+        subtitle: "Начало новой духовной эпохи для всего народа",
+        text: "После свержения идолов Владимир велел глашатаям объявить по всему Киеву о предстоящем всеобщем крещении в водах Днепра. На следующий день огромное множество горожан — мужчин, женщин и детей — сошлось на пологий берег великой реки. Люди заходили в воду по грудь или по шею, а стоявшие на берегу и на ладьях священники читали торжественные молитвы и совершали обряд крещения. По словам летописца, сам князь Владимир в этот день вознёс горячую молитву с просьбой даровать новому народу мудрость, мир и твёрдую веру. Так 988 год навсегда вошёл в историю как великий день рождения христианской Руси.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/The_Baptism_of_Kievans_by_K._Lebedev.jpg/960px-The_Baptism_of_Kievans_by_K._Lebedev.jpg",
+        svgType: "river"
+      },
+      {
+        num: 13,
+        year: "Конец X — начало XI века",
+        title: "Распространение христианства на Руси: Новгород, Ростов, Полоцк",
+        subtitle: "Путь новой веры по русским городам и землям",
+        text: "После Киева процесс христианизации постепенно охватил и другие крупные центры Древнерусского государства. В северном Новгороде новую веру вводил воевода Добрыня, где процесс оказался более сложным и потребовал длительного убеждения местных жителей. Постепенно церкви, монастыри и первые школы появились в Полоцке, Смоленске, Ростове, Суздале, Чернигове и Муроме. Христианство распространялось неравномерно: сначала его принимала княжеская дружина и городское население, а в отдалённых лесных селениях старые обычаи сохранялись ещё долгое время. Несмотря на трудности, единая вера постепенно скрепляла огромную страну в единое культурное и духовное пространство.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Saint_Sophia_Cathedral_in_Veliky_Novgorod.jpg/960px-Saint_Sophia_Cathedral_in_Veliky_Novgorod.jpg",
+        svgType: "domes"
+      },
+      {
+        num: 14,
+        year: "989–996 годы • Зодчество",
+        title: "Строительство Десятинной церкви и первых храмов",
+        subtitle: "Рождение каменной архитектуры на Руси",
+        text: "Чтобы закрепить новую веру и украсить столицу, князь Владимир пригласил из Византии опытных каменщиков, мастеров мозаики и иконописцев. В 989 году в Киеве было заложено первое каменное церковное здание на Руси — знаменитая церковь Успения Пресвятой Богородицы, названная Десятинной. Князь выделил на её содержание десятую часть всех своих доходов, что и дало храму его легендарное имя. Стены собора были богато украшены разноцветным мрамором, фресками, мозаиками и иконами, привезёнными из Корсуни. Возведение Десятинной церкви положило начало славной традиции русского каменного зодчества.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Church_of_the_Tithes_reconstruction.jpg/960px-Church_of_the_Tithes_reconstruction.jpg",
+        svgType: "sophia"
+      },
+      {
+        num: 15,
+        year: "Конец X–XI век • Просвещение",
+        title: "Влияние крещения на письменность и просвещение",
+        subtitle: "Открытие первых школ и переписка книг",
+        text: "Принятие христианства дало мощнейший толчок развитию письменности, грамотности и книжного дела на всей территории Руси. Вместе с богослужением пришли переведённые на славянский язык священные книги, созданные просветителями Кириллом и Мефодием. Князь Владимир впервые открыл в Киеве школу для детей знатных семей, где учеников обучали чтению, письму, счёту и основам веры. Позднее при крупных монастырях стали действовать скриптории, в которых монахи бережно переписывали летописи, жития и научные трактаты. Благодаря этому появились бессмертные памятники древнерусской литературы, включая «Повесть временных лет» и «Слово о законе и благодати».",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Ostromir_Gospel_John.jpg/800px-Ostromir_Gospel_John.jpg",
+        svgType: "scroll"
+      },
+      {
+        num: 16,
+        year: "XI век • Культура",
+        title: "Развитие древнерусского искусства: иконопись и зодчество",
+        subtitle: "Синтез византийской традиции и славянской души",
+        text: "Христианская культура полностью преобразила художественный облик Древней Руси, породив выдающиеся шедевры архитектуры, живописи и декоративного искусства. Наряду с величественными каменными соборами, такими как София Киевская и София Новгородская, развивалось тонкое искусство фрески и золотой мозаики. Русские мастера быстро переняли византийские техники, но вскоре привнесли в них собственные мягкие линии, светлый колорит и глубокую одухотворённость. Расцвело ювелирное дело, книжная миниатюра, перегородчатая эмаль и церковное хоровое пение. Искусство перестало быть лишь ремеслом и стало способом выражения высоких нравственных идеалов.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Saint_Sophia_Cathedral_Kiev_Interior.jpg/960px-Saint_Sophia_Cathedral_Kiev_Interior.jpg",
+        svgType: "domes"
+      },
+      {
+        num: 17,
+        year: "Конец X–XI век • Право",
+        title: "Введение христианских законов и укрепление государства",
+        subtitle: "От кровной мести к милосердию и письменному суду",
+        text: "Новая религия существенно изменила правовую систему и повседневную мораль древнерусского общества. На смену суровым языческим обычаям кровной мести и человеческих жертвоприношений пришли принципы христианского милосердия, помощи бедным и защиты слабых. Князь Владимир первым ввёл регулярную благотворительность, устраивая угощения для нищих и больных у княжеского двора. Постепенно сформировались первые церковные уставы, регулировавшие вопросы семьи, брака и наследства. В дальнейшем эти нравственные основы легли в фундамент знаменитой «Русской Правды» Ярослава Мудрого.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Yaroslav_the_Wise_Pravda.jpg/800px-Yaroslav_the_Wise_Pravda.jpg",
+        svgType: "cross"
+      },
+      {
+        num: 18,
+        year: "XI век • Европа",
+        title: "Рост международного авторитета Киевской Руси",
+        subtitle: "Равноправная держава в центре средневековой Европы",
+        text: "После 988 года Киевская Русь окончательно перестала восприниматься соседями как окраинное языческое государство и превратилась в влиятельную европейскую державу. Благодаря единой христианской вере русские князья начали заключать почётные династические браки с правящими домами Франции, Германии, Польши, Венгрии и Скандинавии. Дочь Ярослава Мудрого Анна Ярославна даже стала королевой Франции, прославившись своей образованностью при европейском дворе. Активно развивалась международная торговля, дипломатическая переписка и культурный обмен между Востоком и Западом. Киев по праву называли «соперником Константинополя» и одним из самых красивых городов средневекового мира.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Anna_Yaroslavna_of_Kiev.jpg/800px-Anna_Yaroslavna_of_Kiev.jpg",
+        svgType: "ships"
+      },
+      {
+        num: 19,
+        year: "XII–XXI века • Наследие",
+        title: "Духовное и культурное наследие в веках",
+        subtitle: "Традиция, прошедшая через испытания столетий",
+        text: "На протяжении более чем тысячи лет духовное наследие Крещения Руси оставалось надёжной опорой народа в самые трудные исторические эпохи. Именно вера, язык, летописание и общая культура позволили восточнославянским землям сохранить единство даже в периоды феодальной раздробленности и тяжёлых нашествий. Вдохновляясь традициями Киевской Руси, творили великие художники, зодчие, писатели и мыслители последующих столетий. Золотые купола старинных соборов, мелодичный колокольный звон и шедевры иконописи стали узнаваемым символом мировой культуры. Это наследие и сегодня связывает прошлое и настоящее в единую непрерывную нить времени.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Saint_Sophia_Cathedral_Kiev.jpg/960px-Saint_Sophia_Cathedral_Kiev.jpg",
+        svgType: "domes"
+      },
+      {
+        num: 20,
+        year: "Итоги • Значение 988 года",
+        title: "Итоги: значение Крещения Руси для современности",
+        subtitle: "Фундамент культуры, языка и исторической памяти",
+        text: "Крещение Руси в 988 году стало одним из самых значимых событий за всю тысячелетнюю историю Восточной Европы. Оно заложило прочные основы государственности, письменности, образования, морали и высокого искусства на многие поколения вперёд. Благодаря выбору князя Владимира народы региона приобщились к богатейшей сокровищнице мировой цивилизации, сохранив при этом собственную самобытность. Сегодня мы видим живые плоды этого исторического шага в архитектуре древних городов, богатстве русского языка и классической литературе. А теперь, после серьёзного погружения в историю, нажми «Вперёд» — на 21-м слайде тебя ждёт обещанный финальный эдит ради прикола!",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Monument_to_Saint_Vladimir_in_Kyiv.jpg/800px-Monument_to_Saint_Vladimir_in_Kyiv.jpg",
+        svgType: "cross"
+      }
+    ];
 
-    <!-- СЛАЙД 7: Заключение -->
-    <div class="slide">
-        <h2>✨ Масленица сегодня</h2>
-        <img src="https://image.qwenlm.ai/public_source/5c27942f-22ff-410f-b4f9-53bcb4a827a9/7ebd27a92-98b4-4eb1-bdba-43a8e289fa7d1204.png" alt="Высокая стопка домашних блинов" class="slide-img">
-        <p>Несмотря на прошедшие столетия, Масленица остается любимым праздником.</p>
-        <p>Она учит нас радоваться смене сезонов, ценить семейные традиции и, конечно же, вкусно готовить!</p>
-        <h3 style="color: #d35400; margin-top: 30px;">Приятного аппетита и теплой весны! ☀️</h3>
-        <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 20px; font-size: 1.2rem; cursor: pointer; background: #27ae60; color: white; border: none; border-radius: 5px;">Начать заново ↺</button>
-    </div>
+    // =========================================================================
+    // ХУДОЖЕСТВЕННЫЕ SVG-ИЛЛЮСТРАЦИИ (FALLBACK, ЕСЛИ КАРТИНКА НЕ ЗАГРУЗИЛАСЬ)
+    // =========================================================================
+    function buildFallbackSVG(type, num) {
+      const commonBg = `
+        <defs>
+          <linearGradient id="sky${num}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1b1428"/>
+            <stop offset="55%" stop-color="#2c1d2e"/>
+            <stop offset="100%" stop-color="#121622"/>
+          </linearGradient>
+          <linearGradient id="gold${num}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f7e7b4"/>
+            <stop offset="50%" stop-color="#d4af37"/>
+            <stop offset="100%" stop-color="#8b6914"/>
+          </linearGradient>
+          <radialGradient id="glow${num}" cx="50%" cy="40%" r="48%">
+            <stop offset="0%" stop-color="#d4af37" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="600" fill="url(#sky${num})"/>
+        <circle cx="400" cy="240" r="240" fill="url(#glow${num})"/>
+        <rect x="20" y="20" width="760" height="560" rx="22" fill="none" stroke="url(#gold${num})" stroke-width="2" stroke-opacity="0.55"/>
+        <rect x="32" y="32" width="736" height="536" rx="16" fill="none" stroke="url(#gold${num})" stroke-width="1" stroke-opacity="0.28"/>
+      `;
 
-    <!-- Навигация -->
-    <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
-    <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
-    
-    <div class="slide-counter">
-        <span id="current-slide">1</span> / <span id="total-slides">7</span>
-    </div>
-</div>
+      let art = "";
+      if (type === "domes" || type === "sophia") {
+        art = `
+          <ellipse cx="400" cy="510" rx="260" ry="30" fill="#0d111a" opacity="0.7"/>
+          <rect x="250" y="300" width="300" height="190" fill="#efe4cf" opacity="0.92" rx="4"/>
+          <rect x="305" y="250" width="190" height="70" fill="#e6d6b8" rx="4"/>
+          <rect x="360" y="195" width="80" height="70" fill="#efe4cf" rx="4"/>
+          <!-- Купола -->
+          <path d="M350,205 Q400,115 450,205 Z" fill="url(#gold${num})"/>
+          <path d="M275,260 Q315,190 355,260 Z" fill="url(#gold${num})"/>
+          <path d="M445,260 Q485,190 525,260 Z" fill="url(#gold${num})"/>
+          <!-- Кресты -->
+          <path d="M400,115 V85 M388,97 H412 M392,108 H408" stroke="#f7e7b4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M315,190 V168 M307,177 H323" stroke="#f7e7b4" stroke-width="3" stroke-linecap="round"/>
+          <path d="M485,190 V168 M477,177 H493" stroke="#f7e7b4" stroke-width="3" stroke-linecap="round"/>
+          <!-- Арки -->
+          <path d="M370,490 V395 Q400,360 430,395 V490 Z" fill="#231a24"/>
+          <path d="M295,435 V375 Q315,355 335,375 V435 Z" fill="#231a24"/>
+          <path d="M465,435 V375 Q485,355 505,375 V435 Z" fill="#231a24"/>
+        `;
+      } else if (type === "river") {
+        art = `
+          <path d="M40,340 Q220,310 400,345 T760,340 L760,560 L40,560 Z" fill="#1b3a5c"/>
+          <path d="M40,395 Q200,370 400,405 T760,395" fill="none" stroke="#8fc3e8" stroke-width="3" opacity="0.45"/>
+          <path d="M40,455 Q240,435 440,465 T760,450" fill="none" stroke="#8fc3e8" stroke-width="3" opacity="0.35"/>
+          <circle cx="400" cy="210" r="78" fill="url(#gold${num})" opacity="0.22"/>
+          <path d="M400,145 V300 M355,195 H445 M370,245 H430" stroke="url(#gold${num})" stroke-width="10" stroke-linecap="round"/>
+          <path d="M40,350 Q160,295 260,340" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.6"/>
+        `;
+      } else if (type === "ships") {
+        art = `
+          <path d="M40,380 Q220,350 400,385 T760,380 L760,560 L40,560 Z" fill="#162d47"/>
+          <path d="M210,365 Q400,445 590,365 L560,330 L240,330 Z" fill="#5e3a24" stroke="#d4af37" stroke-width="2"/>
+          <line x1="400" y1="330" x2="400" y2="120" stroke="#e6d6b8" stroke-width="6"/>
+          <path d="M315,155 Q400,130 485,155 Q460,260 485,305 Q400,280 315,305 Q340,240 315,155 Z" fill="#f3e5ab" stroke="#8b2635" stroke-width="4"/>
+          <path d="M400,185 V275 M368,215 H432" stroke="#8b2635" stroke-width="8" stroke-linecap="round"/>
+        `;
+      } else if (type === "scroll") {
+        art = `
+          <rect x="220" y="120" width="360" height="360" rx="18" fill="#f5ebd6" stroke="#c89f2c" stroke-width="5"/>
+          <rect x="200" y="100" width="400" height="44" rx="22" fill="#d4af37"/>
+          <rect x="200" y="456" width="400" height="44" rx="22" fill="#d4af37"/>
+          <path d="M275,200 H525 M275,245 H525 M275,290 H495 M275,335 H525 M275,380 H460" stroke="#5b4024" stroke-width="6" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="515" cy="405" r="24" fill="#8b2635" stroke="#d4af37" stroke-width="3"/>
+        `;
+      } else {
+        art = `
+          <circle cx="400" cy="285" r="145" fill="none" stroke="url(#gold${num})" stroke-width="3" opacity="0.5"/>
+          <circle cx="400" cy="285" r="118" fill="none" stroke="url(#gold${num})" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.55"/>
+          <path d="M400,155 V420 M315,245 H485 M345,355 L455,335" stroke="url(#gold${num})" stroke-width="18" stroke-linecap="round"/>
+          <circle cx="400" cy="245" r="22" fill="#1a1016" stroke="#f7e7b4" stroke-width="4"/>
+        `;
+      }
 
-<script>
-    let currentSlideIndex = 0;
-    const slides = document.querySelectorAll('.slide');
-    const totalSlides = slides.length;
-    const currentSlideEl = document.getElementById('current-slide');
-    const totalSlidesEl = document.getElementById('total-slides');
-
-    // Инициализация счетчика
-    totalSlidesEl.textContent = totalSlides;
-
-    function showSlide(index) {
-        // Циклическая прокрутка
-        if (index >= totalSlides) index = 0;
-        if (index < 0) index = totalSlides - 1;
-
-        // Скрываем все слайды
-        slides.forEach(slide => slide.classList.remove('active'));
-        
-        // Показываем нужный
-        slides[index].classList.add('active');
-        
-        // Обновляем индекс и счетчик
-        currentSlideIndex = index;
-        currentSlideEl.textContent = currentSlideIndex + 1;
+      return `
+        <svg viewBox="0 0 800 600" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          ${commonBg}
+          ${art}
+          <text x="400" y="548" text-anchor="middle" fill="#f3e5ab" font-family="Georgia, serif" font-size="22" letter-spacing="4" opacity="0.85">
+            РУСЬ • 988 ГОД
+          </text>
+        </svg>
+      `;
     }
 
-    function changeSlide(direction) {
-        showSlide(currentSlideIndex + direction);
+    // =========================================================================
+    // СОСТОЯНИЕ И УПРАВЛЕНИЕ ПРЕЗЕНТАЦИЕЙ
+    // =========================================================================
+    const TOTAL_SLIDES = 21;
+    let currentSlide = 1;
+
+    const slideStage = document.getElementById("slideStage");
+    const editSlide = document.getElementById("editSlide");
+    const topBar = document.getElementById("topBar");
+    const bottomNav = document.getElementById("bottomNav");
+    const topProgressWrap = document.getElementById("topProgressWrap");
+    const progressBar = document.getElementById("progressBar");
+    const slideCounter = document.getElementById("slideCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const nextBtnText = document.getElementById("nextBtnText");
+
+    // Элементы 21-го слайда
+    const editVideo = document.getElementById("editVideo");
+    const videoClickOverlay = document.getElementById("videoClickOverlay");
+    const tapBadge = document.getElementById("tapBadge");
+    const tapBadgeTitle = document.getElementById("tapBadgeTitle");
+    const tapBadgeSub = document.getElementById("tapBadgeSub");
+    const unmuteBtn = document.getElementById("unmuteBtn");
+    const unmuteText = document.getElementById("unmuteText");
+    const backFromEditBtn = document.getElementById("backFromEditBtn");
+
+    function renderSlide(index) {
+      currentSlide = Math.max(1, Math.min(TOTAL_SLIDES, index));
+      const percent = (currentSlide / TOTAL_SLIDES) * 100;
+      progressBar.style.width = percent + "%";
+      slideCounter.textContent = `${currentSlide} / ${TOTAL_SLIDES}`;
+      prevBtn.disabled = currentSlide === 1;
+
+      if (currentSlide === 20) {
+        nextBtnText.textContent = "К эдиту (21)";
+      } else {
+        nextBtnText.textContent = "Вперёд";
+      }
+
+      if (currentSlide === 21) {
+        // Включаем 21-й слайд на весь экран
+        slideStage.classList.add("hidden");
+        topBar.classList.add("hidden");
+        bottomNav.classList.add("hidden");
+        topProgressWrap.classList.add("hidden");
+        editSlide.classList.remove("hidden");
+        startEditVideo();
+        return;
+      } else {
+        // Возвращаемся к слайдам 1–20
+        editSlide.classList.add("hidden");
+        slideStage.classList.remove("hidden");
+        topBar.classList.remove("hidden");
+        bottomNav.classList.remove("hidden");
+        topProgressWrap.classList.remove("hidden");
+        try {
+          editVideo.pause();
+        } catch (e) {}
+      }
+
+      const data = SLIDES[currentSlide - 1];
+      const fallbackId = `svgFallback_${data.num}`;
+
+      slideStage.innerHTML = `
+        <article class="slide-enter w-full max-w-7xl h-full max-h-[82vh] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center bg-[#0f131d]/75 backdrop-blur-xl border border-[#d4af37]/30 rounded-3xl p-5 sm:p-8 lg:p-10 shadow-[0_25px_70px_rgba(0,0,0,0.65)] overflow-hidden">
+          <!-- Левая/верхняя часть: текст -->
+          <div class="lg:col-span-6 h-full flex flex-col justify-center overflow-hidden">
+            <div class="inline-flex items-center gap-2 self-start px-3.5 py-1 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f3e5ab] text-xs uppercase tracking-[0.18em] font-semibold mb-4">
+              <span>Слайд ${data.num}</span>
+              <span class="opacity-50">•</span>
+              <span>${data.year}</span>
+            </div>
+
+            <h1 class="font-serif-title text-2xl sm:text-3xl xl:text-4xl font-bold text-[#f7e9c6] leading-tight mb-2.5">
+              ${data.title}
+            </h1>
+
+            <p class="font-serif-title italic text-sm sm:text-base xl:text-lg text-[#d4af37] mb-4">
+              ${data.subtitle}
+            </p>
+
+            <div class="gold-divider w-2/3 mb-5"></div>
+
+            <div class="text-scroll overflow-y-auto pr-2 text-sm sm:text-base xl:text-[1.06rem] leading-relaxed text-[#ece2cc]/95 font-light">
+              ${data.text}
+            </div>
+          </div>
+
+          <!-- Правая/нижняя часть: крупная тематическая иллюстрация (45–50%+ площади) -->
+          <div class="lg:col-span-6 w-full h-[240px] sm:h-[320px] lg:h-full max-h-[64vh] relative rounded-2xl overflow-hidden border-2 border-[#d4af37]/45 shadow-[0_18px_45px_rgba(0,0,0,0.55)] bg-[#14101c]">
+            <img
+              src="${data.image}"
+              alt="${data.title}"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+              onerror="this.classList.add('hidden'); document.getElementById('${fallbackId}').classList.remove('hidden');"
+            />
+            <div id="${fallbackId}" class="hidden w-full h-full absolute inset-0">
+              ${buildFallbackSVG(data.svgType, data.num)}
+            </div>
+            <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+          </div>
+        </article>
+      `;
     }
 
-    // Управление с клавиатуры
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === ' ') {
-            changeSlide(1);
-        } else if (e.key === 'ArrowLeft') {
-            changeSlide(-1);
+    // =========================================================================
+    // ЛОГИКА 21-ГО СЛАЙДА: АВТОЗАПУСК + ПАУЗА ТОЛЬКО ПО ТРОЙНОМУ КЛИКУ
+    // =========================================================================
+    let clickCount = 0;
+    let clickResetTimer = null;
+    let badgeHideTimer = null;
+
+    function showTapBadge(title, sub) {
+      tapBadgeTitle.textContent = title;
+      tapBadgeSub.textContent = sub;
+      tapBadge.classList.remove("opacity-0", "tap-pop");
+      void tapBadge.offsetWidth; // перезапуск анимации
+      tapBadge.classList.add("opacity-100", "tap-pop");
+
+      clearTimeout(badgeHideTimer);
+      badgeHideTimer = setTimeout(() => {
+        tapBadge.classList.remove("opacity-100");
+        tapBadge.classList.add("opacity-0");
+      }, 1400);
+    }
+
+    function startEditVideo() {
+      editVideo.load();
+      editVideo.muted = false;
+      const playPromise = editVideo.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          unmuteText.textContent = "Выключить звук";
+        }).catch(() => {
+          // Если браузер всё же заблокировал звук — запускаем мгновенно без звука
+          editVideo.muted = true;
+          unmuteText.textContent = "Включить звук";
+          editVideo.play().catch(() => {});
+        });
+      }
+    }
+
+    // Обработчик клика по эдиту: пауза/старт ТОЛЬКО на 3-й клик подряд
+    videoClickOverlay.addEventListener("click", () => {
+      clickCount++;
+      clearTimeout(clickResetTimer);
+
+      if (clickCount === 1) {
+        showTapBadge("Нажми ещё 2 раза!", "С одного клика этот эдит не остановить 😎");
+      } else if (clickCount === 2) {
+        showTapBadge("Ещё 1 раз!", "Почти получилось...");
+      } else if (clickCount >= 3) {
+        clickCount = 0;
+        if (editVideo.paused) {
+          editVideo.play().catch(() => {});
+          showTapBadge("▶ Поехали снова!", "Тройной клик — запуск");
+        } else {
+          editVideo.pause();
+          showTapBadge("⏸ Пауза!", "Молодец, поймал эдит!");
         }
+        return;
+      }
+
+      // Если пользователь передумал и не дожал 3 раза за 1.5 сек — сбрасываем счётчик
+      clickResetTimer = setTimeout(() => {
+        clickCount = 0;
+      }, 1500);
     });
 
-    // Поддержка свайпов на мобильных устройствах
-    let touchStartX = 0;
-    let touchEndX = 0;
-
-    document.addEventListener('touchstart', e => {
-        touchStartX = e.changedTouches[0].screenX;
+    // Кнопка звука
+    unmuteBtn.addEventListener("click", () => {
+      editVideo.muted = !editVideo.muted;
+      unmuteText.textContent = editVideo.muted ? "Включить звук" : "Выключить звук";
+      if (editVideo.paused) {
+        editVideo.play().catch(() => {});
+      }
     });
 
-    document.addEventListener('touchend', e => {
-        touchEndX = e.changedTouches[0].screenX;
-        handleSwipe();
+    backFromEditBtn.addEventListener("click", () => {
+      renderSlide(20);
     });
 
-    function handleSwipe() {
-        if (touchEndX < touchStartX - 50) changeSlide(1); // Свайп влево -> следующий
-        if (touchEndX > touchStartX + 50) changeSlide(-1); // Свайп вправо -> предыдущий
+    // =========================================================================
+    // НАВИГАЦИЯ И ПОЛНОЭКРАННЫЙ РЕЖИМ
+    // =========================================================================
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
     }
-</script>
 
+    document.getElementById("fullscreenBtn").addEventListener("click", toggleFullscreen);
+    document.getElementById("fsEditBtn").addEventListener("click", toggleFullscreen);
+
+    prevBtn.addEventListener("click", () => renderSlide(currentSlide - 1));
+    nextBtn.addEventListener("click", () => renderSlide(currentSlide + 1));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        renderSlide(currentSlide + 1);
+      } else if (e.key === "ArrowLeft") {
+        renderSlide(currentSlide - 1);
+      } else if (e.key === " " && currentSlide !== 21) {
+        e.preventDefault();
+        renderSlide(currentSlide + 1);
+      } else if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
+        toggleFullscreen();
+      }
+    });
+
+    // Запуск с 1-го слайда
+    renderSlide(1);
+  </script>
 </body>
 </html>
+```
